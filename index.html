@@ -3,7 +3,7 @@
 <html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
   
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tablero | Crockery &amp; Kitchenware – Tando Allahyar | Holiday Sale</title>
+  <title>Tablero | Crockery & Kitchenware – Tando Allahyar | Holiday Sale</title>
   <meta name="description" content="Tablero is a family-run crockery and kitchenware store in Tando Allahyar, Pakistan, serving homes since 1980. Find dinner sets, glassware, tray sets, flasks, lunch boxes and cutlery from trusted brands.">
   <link rel="preconnect" href="https://fonts.googleapis.com/">
   <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
@@ -555,6 +555,32 @@
       .mobile-menu-btn { display: block; }
       .header-inner { padding: 12px 16px; }
     }
+
+    /* Reviews */
+    .stars { color: #d4a017; letter-spacing: 1px; font-size: 13px; }
+    .card-rating { font-size: 12.5px; color: var(--muted); margin: 0 0 8px; min-height: 18px; }
+    .rv-modal { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 400; display: none; align-items: center; justify-content: center; padding: 16px; }
+    .rv-modal.open { display: flex; }
+    .rv-box { background: #fff; border-radius: 14px; max-width: 520px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 24px; }
+    .rv-box h2 { font-family: 'Playfair Display', serif; font-size: 22px; margin-bottom: 6px; }
+    .rv-box .sub { color: var(--muted); font-size: 13px; margin-bottom: 16px; }
+    .rv-close { float: right; background: none; border: none; font-size: 22px; cursor: pointer; }
+    .rv-item { border-top: 1px solid var(--border); padding: 14px 0; }
+    .rv-item h4 { font-size: 15px; margin: 4px 0; }
+    .rv-item p { font-size: 14px; color: var(--text); }
+    .rv-meta { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .rv-form { border-top: 1px solid var(--border); margin-top: 12px; padding-top: 16px; display: grid; gap: 10px; }
+    .rv-form input, .rv-form textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font: inherit; font-size: 14px; }
+    .rv-form textarea { min-height: 90px; resize: vertical; }
+    .rv-star-pick { display: flex; gap: 4px; }
+    .rv-star-pick button { background: none; border: none; font-size: 28px; cursor: pointer; color: #d6d3d1; padding: 0 2px; }
+    .rv-star-pick button.on { color: #d4a017; }
+    .rv-submit { padding: 12px 18px; background: var(--primary); color: #fff; border: none; border-radius: 8px; font-size: 14px; font-weight: 500; cursor: pointer; justify-self: start; }
+    .rv-submit:disabled { opacity: .6; cursor: wait; }
+    .rv-msg { font-size: 13px; }
+    .rv-msg.err { color: var(--sale); }
+    .rv-msg.ok { color: var(--success); }
+    .view-reviews { display: block; text-align: center; margin-bottom: 8px; font-size: 13px; color: var(--accent); font-weight: 500; cursor: pointer; background: none; border: none; width: 100%; text-decoration: underline; }
   </style>
 </head>
 <body>
@@ -571,7 +597,7 @@
         <a href="#">Glassware</a>
         <a href="#">Tray Sets</a>
         <a href="#" class="active">Sale</a>
-        <a href="#">Flasks &amp; Lunch Boxes</a>
+        <a href="#">Flasks & Lunch Boxes</a>
         <a href="#">Cutlery</a>
       </nav>
       <div class="header-actions">
@@ -592,7 +618,7 @@
     <div class="hero-content">
       <div class="sale-badge">HOLIDAY SALE</div>
       <h1>Quality Crockery for Every Home</h1>
-      <p>Dinner sets, glassware, tray sets, flasks, lunch boxes &amp; cutlery from trusted brands — at prices your family will love.</p>
+      <p>Dinner sets, glassware, tray sets, flasks, lunch boxes & cutlery from trusted brands — at prices your family will love.</p>
       <p class="since">Family-run store in Tando Allahyar, Pakistan · Est. 1980</p>
       <a href="#products" class="cta">Shop the Sale</a>
     </div>
@@ -670,6 +696,24 @@
     </div>
   </div>
 
+  <div class="rv-modal" id="rvModal" onclick="if(event.target===this)closeReviews()">
+    <div class="rv-box">
+      <button class="rv-close" onclick="closeReviews()">✕</button>
+      <h2 id="rvTitle">Reviews</h2>
+      <p class="sub" id="rvSub"></p>
+      <div id="rvList"></div>
+      <div class="rv-form" id="rvForm">
+        <strong>Write a review</strong>
+        <div class="rv-star-pick" id="rvPick"></div>
+        <input id="rvName" placeholder="Your name" maxlength="50">
+        <input id="rvTitleIn" placeholder="Review title" maxlength="80">
+        <textarea id="rvComment" placeholder="Share your experience" maxlength="1000"></textarea>
+        <button class="rv-submit" id="rvSubmitBtn" onclick="submitReview()">Submit review</button>
+        <div class="rv-msg" id="rvMsg"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast"></div>
 
   <footer>
@@ -679,13 +723,13 @@
         <a href="#">Dinner Sets</a>
         <a href="#">Glassware</a>
         <a href="#">Tray Sets</a>
-        <a href="#">Flasks &amp; Lunch Boxes</a>
+        <a href="#">Flasks & Lunch Boxes</a>
         <a href="#">Cutlery</a>
         <a href="#">Sale</a>
       </div>
       <div class="footer-col">
         <h4>About Tablero</h4>
-        <p>Family-run crockery &amp; kitchenware store in Tando Allahyar since 1980. Quality products for every Pakistani home.</p>
+        <p>Family-run crockery & kitchenware store in Tando Allahyar since 1980. Quality products for every Pakistani home.</p>
       </div>
       <div class="footer-col">
         <h4>Visit Us</h4>
@@ -738,12 +782,14 @@
           <div class="product-info">
             <div class="product-collection">${p.collection}</div>
             <h3 class="product-name">${p.name}</h3>
+            <div class="card-rating" data-pid="${p.id}">${cardRatingHTML(p.id)}</div>
             <div class="product-meta">${p.pieces}</div>
             <div class="product-price">
               <span class="price-current">${formatPrice(p.price)}</span>
               <span class="price-original">${formatPrice(p.original)}</span>
             </div>
             <div class="stock">${p.stock}</div>
+            <button class="view-reviews" onclick="openReviews(${p.id})">Reviews</button>
             <button class="add-to-cart" onclick="addToCart(${p.id}, this)">Add to Cart</button>
           </div>
         </article>
@@ -876,8 +922,166 @@
       }
     }
 
+    const SUPABASE_URL = "https://fqlctwvbbyrmvynzztwa.supabase.co";
+    const SUPABASE_ANON_KEY = "sb_publishable_BbssR-oIDkYhV2WSNcC6Iw_PY3G8T9-";
+    let ratingStats = {};
+    let currentReviewProduct = null;
+    let rvStars = 0;
+
+    function esc(t) {
+      return String(t == null ? '' : t).replace(/[&<>"']/g, c => ({'&':'&','<':'<','>':'>','"':'"',"'":'&#39;'}[c]));
+    }
+    function starStr(n) {
+      n = Math.round(Number(n) || 0);
+      return '★'.repeat(n) + '☆'.repeat(5 - n);
+    }
+
+    async function sb(path, opts = {}) {
+      const res = await fetch(SUPABASE_URL + '/rest/v1/' + path, {
+        ...opts,
+        headers: {
+          apikey: SUPABASE_ANON_KEY,
+          Authorization: 'Bearer ' + SUPABASE_ANON_KEY,
+          'Content-Type': 'application/json',
+          ...(opts.headers || {})
+        }
+      });
+      if (!res.ok) {
+        const err = await res.text();
+        throw new Error(err || 'Request failed');
+      }
+      if (res.status === 204) return null;
+      const text = await res.text();
+      return text ? JSON.parse(text) : null;
+    }
+
+    async function loadRatingStats() {
+      try {
+        const rows = await sb('product_ratings?select=*');
+        ratingStats = {};
+        (rows || []).forEach(r => { ratingStats[r.product_id] = r; });
+        document.querySelectorAll('.card-rating[data-pid]').forEach(el => {
+          el.innerHTML = cardRatingHTML(el.dataset.pid);
+        });
+      } catch (e) { console.warn('ratings', e); }
+    }
+
+    function cardRatingHTML(id) {
+      const r = ratingStats[id];
+      if (!r) return '<span style="color:var(--muted)">No reviews yet</span>';
+      return '<span class="stars">' + starStr(r.avg_rating) + '</span> ' +
+        Number(r.avg_rating).toFixed(1) + ' (' + r.review_count + ')';
+    }
+
+    function openReviews(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      currentReviewProduct = p;
+      rvStars = 0;
+      document.getElementById('rvTitle').textContent = p.name;
+      document.getElementById('rvSub').textContent = 'Customer reviews';
+      document.getElementById('rvName').value = '';
+      document.getElementById('rvTitleIn').value = '';
+      document.getElementById('rvComment').value = '';
+      document.getElementById('rvMsg').textContent = '';
+      document.getElementById('rvMsg').className = 'rv-msg';
+      document.getElementById('rvPick').innerHTML = [1,2,3,4,5].map(n =>
+        '<button type="button" aria-label="' + n + ' stars" onclick="rvPickStar(' + n + ')">★</button>'
+      ).join('');
+      document.getElementById('rvModal').classList.add('open');
+      loadReviewsList(id);
+    }
+
+    function closeReviews() {
+      document.getElementById('rvModal').classList.remove('open');
+      currentReviewProduct = null;
+    }
+
+    function rvPickStar(n) {
+      rvStars = n;
+      document.querySelectorAll('#rvPick button').forEach((b, i) => b.classList.toggle('on', i < n));
+    }
+
+    async function loadReviewsList(pid) {
+      const list = document.getElementById('rvList');
+      list.innerHTML = '<p style="color:var(--muted);font-size:14px">Loading reviews…</p>';
+      try {
+        const rows = await sb('reviews?select=name,rating,title,comment,created_at&product_id=eq.' + pid + '&approved=eq.true&order=created_at.desc&limit=50');
+        if (!rows || !rows.length) {
+          list.innerHTML = '<p style="color:var(--muted);font-size:14px;margin-bottom:8px">No reviews yet. Be the first!</p>';
+          return;
+        }
+        list.innerHTML = rows.map(r =>
+          '<div class="rv-item">' +
+          '<div class="stars">' + starStr(r.rating) + '</div>' +
+          '<h4>' + esc(r.title) + '</h4>' +
+          '<p>' + esc(r.comment) + '</p>' +
+          '<div class="rv-meta">' + esc(r.name) + ' · ' +
+          new Date(r.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) +
+          '</div></div>'
+        ).join('');
+      } catch (e) {
+        list.innerHTML = '<p style="color:var(--sale);font-size:14px">Could not load reviews.</p>';
+      }
+    }
+
+    async function submitReview() {
+      if (!currentReviewProduct) return;
+      const msg = document.getElementById('rvMsg');
+      const name = document.getElementById('rvName').value.trim();
+      const title = document.getElementById('rvTitleIn').value.trim();
+      const comment = document.getElementById('rvComment').value.trim();
+      const setMsg = (t, c) => { msg.textContent = t; msg.className = 'rv-msg ' + c; };
+
+      if (!rvStars) return setMsg('Please choose a star rating.', 'err');
+      if (name.length < 2) return setMsg('Please enter your name.', 'err');
+      if (title.length < 3) return setMsg('Please add a short title.', 'err');
+      if (comment.length < 10) return setMsg('Please write at least 10 characters.', 'err');
+
+      const key = 'tableroReviewed' + currentReviewProduct.id;
+      const last = parseInt(localStorage.getItem(key) || '0', 10);
+      if (Date.now() - last < 24 * 3600 * 1000) {
+        return setMsg('You already reviewed this product. Thank you!', 'err');
+      }
+
+      const btn = document.getElementById('rvSubmitBtn');
+      btn.disabled = true;
+      setMsg('Submitting…', '');
+      try {
+        await sb('reviews', {
+          method: 'POST',
+          headers: { Prefer: 'return=minimal' },
+          body: JSON.stringify({
+            product_id: currentReviewProduct.id,
+            name: name,
+            rating: rvStars,
+            title: title,
+            comment: comment
+          })
+        });
+        try { localStorage.setItem(key, String(Date.now())); } catch (e) {}
+        setMsg('Thank you! Your review was posted.', 'ok');
+        showToast('Review submitted');
+        await loadReviewsList(currentReviewProduct.id);
+        loadRatingStats();
+        document.getElementById('rvName').value = '';
+        document.getElementById('rvTitleIn').value = '';
+        document.getElementById('rvComment').value = '';
+        rvStars = 0;
+        document.querySelectorAll('#rvPick button').forEach(b => b.classList.remove('on'));
+      } catch (e) {
+        setMsg('Sorry, could not submit. Please try again.', 'err');
+      }
+      btn.disabled = false;
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeReviews();
+    });
+
     renderProducts();
     updateCartUI();
+    loadRatingStats();
   </script>
 </body>
 </html>

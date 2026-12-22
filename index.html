@@ -47,7 +47,7 @@ nav{display:flex;gap:22px;flex-wrap:wrap}nav a{text-decoration:none;color:var(--
 .price-current{font-size:18px;font-weight:600;color:var(--sale)}.price-original{font-size:13px;color:var(--muted);text-decoration:line-through}
 .stock{font-size:12px;color:var(--success);margin-bottom:12px}
 .view-reviews{display:block;text-align:center;margin-bottom:8px;font-size:13px;color:var(--accent);background:none;border:none;cursor:pointer;text-decoration:underline;width:100%}
-.add-to-cart{margin-top:auto;width:100%;padding:11px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:14px;font-weight:500;cursor:pointer}.add-to-cart.added{background:var(--success)}
+.add-to-cart{margin-top:auto;width:100%;padding:11px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:14px;cursor:pointer}.add-to-cart.added{background:var(--success)}
 .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:300;opacity:0;visibility:hidden;transition:.3s}.cart-overlay.open{opacity:1;visibility:visible}
 .cart-sidebar{position:fixed;top:0;right:0;width:370px;max-width:100%;height:100%;background:#fff;z-index:310;transform:translateX(100%);transition:.3s;display:flex;flex-direction:column}.cart-sidebar.open{transform:translateX(0)}
 .cart-header{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center}
@@ -136,14 +136,12 @@ footer{background:var(--primary);color:#a8a29e;padding:48px 24px 24px;margin-top
 </aside>
 <div><div class="product-grid" id="productGrid"></div></div>
 </div></div>
-
 <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
 <div class="cart-sidebar" id="cartSidebar">
 <div class="cart-header"><h3>Your Cart</h3><button class="close-cart" onclick="toggleCart()">✕</button></div>
 <div class="cart-items" id="cartItems"><div class="empty-cart">Your cart is empty</div></div>
 <div class="cart-footer"><div class="cart-total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
 <button class="checkout-btn" onclick="checkout()">Proceed to Checkout</button></div></div>
-
 <div class="co-modal" id="coModal" onclick="if(event.target===this)closeCheckout()">
 <div class="co-box">
 <h2>Checkout</h2>
@@ -164,11 +162,11 @@ footer{background:var(--primary);color:#a8a29e;padding:48px 24px 24px;margin-top
 <div id="coDone" class="co-success" style="display:none">
 <p style="color:var(--success);font-weight:600">Order placed successfully!</p>
 <p>Your Order ID</p><div class="oid" id="coOrderId"></div>
-<p style="font-size:13px;color:var(--muted);margin-bottom:16px">Save this ID to track your order.</p>
+<p style="font-size:13px;color:var(--muted);margin-bottom:12px">Save this ID to track your order.</p>
+<button type="button" class="co-place" id="coWaBtn" style="width:100%;margin-bottom:12px" onclick="openOrderWhatsApp()">📱 Send order on WhatsApp</button>
 <div class="co-actions"><button type="button" class="co-cancel" onclick="location.href='track-order.html'">Track Order</button>
 <button type="button" class="co-place" onclick="closeCheckout();location.reload()">Done</button></div>
 </div></div></div>
-
 <div class="pd-modal" id="pdModal" onclick="if(event.target===this)closeProduct()">
 <div class="pd-box"><button class="pd-close" onclick="closeProduct()">✕</button>
 <div><img id="pdImg" src="" alt=""></div>
@@ -181,7 +179,6 @@ footer{background:var(--primary);color:#a8a29e;padding:48px 24px 24px;margin-top
 <div class="pd-actions"><button class="add-to-cart" id="pdAddBtn">Add to Cart</button>
 <button class="view-reviews" id="pdReviewBtn">Reviews</button></div>
 </div></div></div>
-
 <div class="rv-modal" id="rvModal" onclick="if(event.target===this)closeReviews()">
 <div class="rv-box"><button class="rv-close" onclick="closeReviews()">✕</button>
 <h2 id="rvTitle">Reviews</h2><p class="sub" id="rvSub" style="color:var(--muted);font-size:13px"></p>
@@ -193,14 +190,12 @@ footer{background:var(--primary);color:#a8a29e;padding:48px 24px 24px;margin-top
 <textarea id="rvComment" placeholder="Share your experience" maxlength="1000"></textarea>
 <button class="rv-submit" id="rvSubmitBtn" onclick="submitReview()">Submit review</button>
 <div class="rv-msg" id="rvMsg"></div></div></div></div>
-
 <div class="toast" id="toast"></div>
 <footer><div class="footer-inner">
 <div class="footer-col"><h4>Shop</h4><a href="#">Dinner Sets</a><a href="#">Glassware</a><a href="track-order.html">Track Order</a></div>
 <div class="footer-col"><h4>About Tablero</h4><p>Family-run store in Tando Allahyar since 1980.</p></div>
 <div class="footer-col"><h4>Visit Us</h4><p>Tando Allahyar, Sindh, Pakistan</p><p>Open daily · WhatsApp for orders</p></div>
 </div><div class="footer-bottom">© 2026 Tablero · Tando Allahyar · Prices in PKR</div></footer>
-
 <script>
 const products=[{id:1,name:"Porcelain Dinner Set – 36 Pieces",collection:"Classic",category:"Dinner Sets",pieces:"36 pieces",price:12500,original:18500,image:"https://images.pexels.com/photos/18977896/pexels-photo-18977896.jpeg?auto=compress&cs=tinysrgb&w=600",stock:"In stock",badge:"32% OFF"},{id:2,name:"Glassware Set – 12 Tumblers",collection:"Modern",category:"Glassware",pieces:"12 pieces",price:3200,original:4800,image:"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"33% OFF"},{id:3,name:"Stainless Steel Tray Set",collection:"Stainless",category:"Tray Sets",pieces:"3 trays",price:4500,original:6500,image:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"31% OFF"},{id:4,name:"Vacuum Flask – 1 Litre",collection:"Stainless",category:"Flasks",pieces:"1 piece",price:2800,original:3900,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"28% OFF"},{id:5,name:"Lunch Box Set – 3 Compartment",collection:"Modern",category:"Lunch Boxes",pieces:"3 boxes + bag",price:1850,original:2700,image:"https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"31% OFF"},{id:6,name:"Cutlery Set – 24 Pieces",collection:"Stainless",category:"Cutlery",pieces:"24 pieces",price:4200,original:6200,image:"https://images.unsplash.com/photo-1590794056226-79ef3a8e49c6?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"32% OFF"},{id:7,name:"Melamine Dinner Set – 24 Pieces",collection:"Melamine",category:"Dinner Sets",pieces:"24 pieces",price:5800,original:8500,image:"https://images.unsplash.com/photo-1551807306-4bcd16b92a41?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"32% OFF"},{id:8,name:"Floral Porcelain Tea Set",collection:"Floral",category:"Glassware",pieces:"Tea set",price:6500,original:9800,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80",stock:"Limited stock",badge:"34% OFF"},{id:9,name:"Serving Tray with Handles",collection:"Classic",category:"Tray Sets",pieces:"1 large tray",price:2200,original:3200,image:"https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"31% OFF"},{id:10,name:"Kids Lunch Box with Bottle",collection:"Modern",category:"Lunch Boxes",pieces:"Box + bottle",price:1650,original:2400,image:"https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"31% OFF"},{id:11,name:"Premium Dinner Set – 48 Pieces",collection:"Classic",category:"Dinner Sets",pieces:"48 pieces",price:18900,original:27500,image:"https://images.pexels.com/photos/18977896/pexels-photo-18977896.jpeg?auto=compress&cs=tinysrgb&w=600",stock:"In stock",badge:"31% OFF"},{id:12,name:"Stainless Steel Flask – 750ml",collection:"Stainless",category:"Flasks",pieces:"750ml",price:2100,original:3100,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",stock:"In stock",badge:"32% OFF"}];
 let cart=JSON.parse(localStorage.getItem('tableroCart'))||[];
@@ -232,6 +227,7 @@ function removeFromCart(id){cart=cart.filter(i=>i.id!==id);localStorage.setItem(
 function toggleCart(){document.getElementById('cartSidebar').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open')}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 function toggleMobileNav(){const nav=document.getElementById('mainNav');if(nav.style.display==='flex')nav.style.display='none';else{nav.style.display='flex';nav.style.flexDirection='column';nav.style.position='absolute';nav.style.top='58px';nav.style.left='0';nav.style.right='0';nav.style.background='#fff';nav.style.padding='16px';nav.style.zIndex='99';nav.style.gap='12px'}}
+const STORE_WHATSAPP='923001234567';
 const SUPABASE_URL='https://fqlctwvbbyrmvynzztwa.supabase.co';
 const SUPABASE_ANON_KEY='sb_publishable_BbssR-oIDkYhV2WSNcC6Iw_PY3G8T9-';
 let ratingStats={},currentReviewProduct=null,rvStars=0;
@@ -249,8 +245,29 @@ async function loadReviewsList(pid){const list=document.getElementById('rvList')
 async function submitReview(){if(!currentReviewProduct)return;const msg=document.getElementById('rvMsg');const name=document.getElementById('rvName').value.trim();const title=document.getElementById('rvTitleIn').value.trim();const comment=document.getElementById('rvComment').value.trim();const setMsg=(t,c)=>{msg.textContent=t;msg.className='rv-msg '+c};if(!rvStars)return setMsg('Choose a star rating.','err');if(name.length<2)return setMsg('Enter your name.','err');if(title.length<3)return setMsg('Add a title.','err');if(comment.length<10)return setMsg('Write at least 10 characters.','err');const key='tableroReviewed'+currentReviewProduct.id;if(Date.now()-parseInt(localStorage.getItem(key)||'0',10)<86400000)return setMsg('You already reviewed this product.','err');const btn=document.getElementById('rvSubmitBtn');btn.disabled=true;setMsg('Submitting…','');try{await sb('reviews',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({product_id:currentReviewProduct.id,name,rating:rvStars,title,comment})});localStorage.setItem(key,String(Date.now()));setMsg('Thank you! Review posted.','ok');showToast('Review submitted');await loadReviewsList(currentReviewProduct.id);loadRatingStats();document.getElementById('rvName').value='';document.getElementById('rvTitleIn').value='';document.getElementById('rvComment').value='';rvStars=0;document.querySelectorAll('#rvPick button').forEach(b=>b.classList.remove('on'))}catch(e){setMsg('Could not submit. Try again.','err')}btn.disabled=false}
 function checkout(){if(!cart.length){showToast('Your cart is empty');return}document.getElementById('coForm').style.display='block';document.getElementById('coDone').style.display='none';document.getElementById('coMsg').textContent='';document.getElementById('coTotal').textContent=formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));document.getElementById('coModal').classList.add('open')}
 function closeCheckout(){document.getElementById('coModal').classList.remove('open')}
+function openOrderWhatsApp(){
+  const o=window._lastOrder; if(!o){ showToast('Place an order first'); return; }
+  const lines=[
+    '🛒 *New Tablero Order*',
+    'Order ID: *'+o.orderId+'*',
+    '',
+    '👤 '+o.name,
+    '📱 '+o.phone,
+    o.email?('📧 '+o.email):'',
+    '📍 '+o.address+(o.city?', '+o.city:''),
+    '💳 '+o.payment,
+    '',
+    '*Items:*'
+  ].concat(o.products.map(p=>'• '+p.name+' × '+p.qty+' — Rs. '+Number(p.price).toLocaleString('en-PK'))).concat([
+    '',
+    '*Total: Rs. '+Number(o.total).toLocaleString('en-PK')+'*',
+    o.notes?('Note: '+o.notes):''
+  ]).filter(Boolean);
+  const url='https://wa.me/'+STORE_WHATSAPP+'?text='+encodeURIComponent(lines.join('\n'));
+  window.open(url,'_blank');
+}
 function genOrderId(){const t=Date.now().toString(36).toUpperCase();const r=Math.random().toString(36).slice(2,6).toUpperCase();return 'TBL-'+t.slice(-4)+r}
-async function placeOrder(){const name=document.getElementById('coName').value.trim();const phone=document.getElementById('coPhone').value.trim();const email=document.getElementById('coEmail').value.trim();const city=document.getElementById('coCity').value.trim();const address=document.getElementById('coAddress').value.trim();const payment=document.getElementById('coPay').value;const notes=document.getElementById('coNotes').value.trim();const msg=document.getElementById('coMsg');const setMsg=(t,c)=>{msg.textContent=t;msg.className='co-msg '+c};if(name.length<2)return setMsg('Enter your full name.','err');if(phone.length<10)return setMsg('Enter a valid phone number.','err');if(city.length<2)return setMsg('Enter your city.','err');if(address.length<5)return setMsg('Enter your full address.','err');if(!cart.length)return setMsg('Cart is empty.','err');const orderId=genOrderId();const total=cart.reduce((s,i)=>s+i.price*i.qty,0);const productsPayload=cart.map(i=>({id:i.id,name:i.name,qty:i.qty,price:i.price}));const btn=document.getElementById('coPlaceBtn');btn.disabled=true;setMsg('Placing order…','');try{await sb('orders',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({order_id:orderId,customer_name:name,phone,email:email||null,address,city,products:productsPayload,total_amount:total,payment_method:payment,status:'Pending',notes:notes||null})});cart=[];localStorage.setItem('tableroCart','[]');updateCartUI();document.getElementById('coForm').style.display='none';document.getElementById('coDone').style.display='block';document.getElementById('coOrderId').textContent=orderId;showToast('Order placed: '+orderId)}catch(e){console.error(e);setMsg('Could not place order. Try again or WhatsApp us.','err')}btn.disabled=false}
+async function placeOrder(){const name=document.getElementById('coName').value.trim();const phone=document.getElementById('coPhone').value.trim();const email=document.getElementById('coEmail').value.trim();const city=document.getElementById('coCity').value.trim();const address=document.getElementById('coAddress').value.trim();const payment=document.getElementById('coPay').value;const notes=document.getElementById('coNotes').value.trim();const msg=document.getElementById('coMsg');const setMsg=(t,c)=>{msg.textContent=t;msg.className='co-msg '+c};if(name.length<2)return setMsg('Enter your full name.','err');if(phone.length<10)return setMsg('Enter a valid phone number.','err');if(city.length<2)return setMsg('Enter your city.','err');if(address.length<5)return setMsg('Enter your full address.','err');if(!cart.length)return setMsg('Cart is empty.','err');const orderId=genOrderId();const total=cart.reduce((s,i)=>s+i.price*i.qty,0);const productsPayload=cart.map(i=>({id:i.id,name:i.name,qty:i.qty,price:i.price}));const btn=document.getElementById('coPlaceBtn');btn.disabled=true;setMsg('Placing order…','');try{await sb('orders',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({order_id:orderId,customer_name:name,phone,email:email||null,address,city,products:productsPayload,total_amount:total,payment_method:payment,status:'Pending',notes:notes||null})});cart=[];localStorage.setItem('tableroCart','[]');updateCartUI();document.getElementById('coForm').style.display='none';document.getElementById('coDone').style.display='block';document.getElementById('coOrderId').textContent=orderId;showToast('Order placed: '+orderId);window._lastOrder={orderId,name,phone,email,city,address,payment,notes,total,products:productsPayload};setTimeout(openOrderWhatsApp,400)}catch(e){console.error(e);setMsg('Could not place order. Try again or WhatsApp us.','err')}btn.disabled=false}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeReviews();closeProduct();closeCheckout()}});
 renderProducts();updateCartUI();loadRatingStats();
 </script></body></html>

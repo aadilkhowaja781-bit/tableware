@@ -92,6 +92,14 @@ footer{background:var(--primary);color:#a8a29e;padding:48px 24px 24px;margin-top
 .co-cancel{background:#fff;color:var(--primary)}.co-place{background:var(--primary);color:#fff}.co-place:disabled{opacity:.6}
 .co-msg{font-size:13px;margin-top:10px}.co-msg.err{color:var(--sale)}.co-msg.ok{color:var(--success)}
 .co-success{text-align:center;padding:12px 0}.co-success .oid{font-size:22px;font-weight:600;color:var(--primary);margin:12px 0;letter-spacing:.5px}
+.cookie-banner{position:fixed;bottom:0;left:0;right:0;z-index:600;background:#1c1917;color:#e7e5e4;padding:16px 20px;display:none;box-shadow:0 -4px 24px rgba(0,0,0,.25)}
+.cookie-banner.show{display:block}
+.cookie-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.cookie-text{font-size:13.5px;line-height:1.5;flex:1;min-width:220px}
+.cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cookie-actions button{padding:10px 18px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer;border:none}
+.cookie-accept{background:#fff;color:#1c1917}
+.cookie-reject{background:transparent;color:#e7e5e4;border:1px solid #57534e!important}
 </style></head><body>
 <div class="top-bar">Holiday Sale — Up to 45% Off | Free delivery in Tando Allahyar on orders over Rs. 8,000 | Since 1980</div>
 <header><div class="header-inner">
@@ -190,6 +198,15 @@ footer{background:var(--primary);color:#a8a29e;padding:48px 24px 24px;margin-top
 <textarea id="rvComment" placeholder="Share your experience" maxlength="1000"></textarea>
 <button class="rv-submit" id="rvSubmitBtn" onclick="submitReview()">Submit review</button>
 <div class="rv-msg" id="rvMsg"></div></div></div></div>
+<div class="cookie-banner" id="cookieBanner" role="dialog" aria-label="Cookie preferences">
+  <div class="cookie-inner">
+    <p class="cookie-text">We use cookies to remember your cart and improve your shopping experience on Tablero. You can accept or reject non-essential cookies.</p>
+    <div class="cookie-actions">
+      <button type="button" class="cookie-reject" onclick="setCookiePref('rejected')">Reject</button>
+      <button type="button" class="cookie-accept" onclick="setCookiePref('accepted')">Accept</button>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <footer><div class="footer-inner">
 <div class="footer-col"><h4>Shop</h4><a href="#">Dinner Sets</a><a href="#">Glassware</a><a href="track-order.html">Track Order</a></div>
@@ -225,6 +242,8 @@ function updateCartUI(){const count=cart.reduce((s,i)=>s+i.qty,0);document.getEl
 function changeQty(id,d){const item=cart.find(i=>i.id===id);if(!item)return;item.qty+=d;if(item.qty<=0)cart=cart.filter(i=>i.id!==id);localStorage.setItem('tableroCart',JSON.stringify(cart));updateCartUI()}
 function removeFromCart(id){cart=cart.filter(i=>i.id!==id);localStorage.setItem('tableroCart',JSON.stringify(cart));updateCartUI()}
 function toggleCart(){document.getElementById('cartSidebar').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open')}
+function setCookiePref(v){try{localStorage.setItem('tableroCookiePref',v);}catch(e){}document.getElementById('cookieBanner').classList.remove('show');}
+function showCookieBanner(){try{if(localStorage.getItem('tableroCookiePref'))return;}catch(e){return;}document.getElementById('cookieBanner').classList.add('show');}
 function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2800)}
 function toggleMobileNav(){const nav=document.getElementById('mainNav');if(nav.style.display==='flex')nav.style.display='none';else{nav.style.display='flex';nav.style.flexDirection='column';nav.style.position='absolute';nav.style.top='58px';nav.style.left='0';nav.style.right='0';nav.style.background='#fff';nav.style.padding='16px';nav.style.zIndex='99';nav.style.gap='12px'}}
 const STORE_WHATSAPP='923327956037';
@@ -247,27 +266,12 @@ function checkout(){if(!cart.length){showToast('Your cart is empty');return}docu
 function closeCheckout(){document.getElementById('coModal').classList.remove('open')}
 function openOrderWhatsApp(){
   const o=window._lastOrder; if(!o){ showToast('Place an order first'); return; }
-  const lines=[
-    '🛒 *New Tablero Order*',
-    'Order ID: *'+o.orderId+'*',
-    '',
-    '👤 '+o.name,
-    '📱 '+o.phone,
-    o.email?('📧 '+o.email):'',
-    '📍 '+o.address+(o.city?', '+o.city:''),
-    '💳 '+o.payment,
-    '',
-    '*Items:*'
-  ].concat(o.products.map(p=>'• '+p.name+' × '+p.qty+' — Rs. '+Number(p.price).toLocaleString('en-PK'))).concat([
-    '',
-    '*Total: Rs. '+Number(o.total).toLocaleString('en-PK')+'*',
-    o.notes?('Note: '+o.notes):''
-  ]).filter(Boolean);
+  const lines=['🛒 *New Tablero Order*','Order ID: *'+o.orderId+'*','','👤 '+o.name,'📱 '+o.phone,o.email?('📧 '+o.email):'','📍 '+o.address+(o.city?', '+o.city:''),'💳 '+o.payment,'','*Items:*'].concat(o.products.map(p=>'• '+p.name+' × '+p.qty+' — Rs. '+Number(p.price).toLocaleString('en-PK'))).concat(['','*Total: Rs. '+Number(o.total).toLocaleString('en-PK')+'*',o.notes?('Note: '+o.notes):'']).filter(Boolean);
   const url='https://wa.me/'+STORE_WHATSAPP+'?text='+encodeURIComponent(lines.join('\n'));
   window.open(url,'_blank');
 }
 function genOrderId(){const t=Date.now().toString(36).toUpperCase();const r=Math.random().toString(36).slice(2,6).toUpperCase();return 'TBL-'+t.slice(-4)+r}
 async function placeOrder(){const name=document.getElementById('coName').value.trim();const phone=document.getElementById('coPhone').value.trim();const email=document.getElementById('coEmail').value.trim();const city=document.getElementById('coCity').value.trim();const address=document.getElementById('coAddress').value.trim();const payment=document.getElementById('coPay').value;const notes=document.getElementById('coNotes').value.trim();const msg=document.getElementById('coMsg');const setMsg=(t,c)=>{msg.textContent=t;msg.className='co-msg '+c};if(name.length<2)return setMsg('Enter your full name.','err');if(phone.length<10)return setMsg('Enter a valid phone number.','err');if(city.length<2)return setMsg('Enter your city.','err');if(address.length<5)return setMsg('Enter your full address.','err');if(!cart.length)return setMsg('Cart is empty.','err');const orderId=genOrderId();const total=cart.reduce((s,i)=>s+i.price*i.qty,0);const productsPayload=cart.map(i=>({id:i.id,name:i.name,qty:i.qty,price:i.price}));const btn=document.getElementById('coPlaceBtn');btn.disabled=true;setMsg('Placing order…','');try{await sb('orders',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({order_id:orderId,customer_name:name,phone,email:email||null,address,city,products:productsPayload,total_amount:total,payment_method:payment,status:'Pending',notes:notes||null})});cart=[];localStorage.setItem('tableroCart','[]');updateCartUI();document.getElementById('coForm').style.display='none';document.getElementById('coDone').style.display='block';document.getElementById('coOrderId').textContent=orderId;showToast('Order placed: '+orderId);window._lastOrder={orderId,name,phone,email,city,address,payment,notes,total,products:productsPayload};setTimeout(openOrderWhatsApp,400)}catch(e){console.error(e);setMsg('Could not place order. Try again or WhatsApp us.','err')}btn.disabled=false}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeReviews();closeProduct();closeCheckout()}});
-renderProducts();updateCartUI();loadRatingStats();
+renderProducts();updateCartUI();loadRatingStats();showCookieBanner();
 </script></body></html>

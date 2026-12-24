@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://tablerocrockery.vercel.app/sitemap.xml

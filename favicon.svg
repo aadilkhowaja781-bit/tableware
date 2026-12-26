@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Tablero">
+  <!-- Transparent background for favicon -->
+  <defs>
+    <linearGradient id="gold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#E8C96A"/>
+      <stop offset="50%" stop-color="#C9A227"/>
+      <stop offset="100%" stop-color="#A6861A"/>
+    </linearGradient>
+    <linearGradient id="greenArc" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#0A6B2E"/>
+      <stop offset="100%" stop-color="#024A18"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Outer green arch (top banner) -->
+  <path d="M8 28 Q32 4 56 28" fill="none" stroke="url(#greenArc)" stroke-width="4.5" stroke-linecap="round"/>
+  <!-- Inner gold arch -->
+  <path d="M12 30 Q32 10 52 30" fill="none" stroke="url(#gold)" stroke-width="2.2" stroke-linecap="round"/>
+
+  <!-- Small gold star at apex -->
+  <g transform="translate(32, 8)">
+    <polygon points="0,-5 1.2,-1.5 5,-1.5 2,0.8 3.2,4.2 0,2  -3.2,4.2 -2,0.8 -5,-1.5 -1.2,-1.5"
+             fill="url(#gold)"/>
+  </g>
+
+  <!-- Bold monogram T -->
+  <text x="32" y="52" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif"
+        font-size="28" font-weight="700" fill="#02541E" letter-spacing="-1">T</text>
+</svg>

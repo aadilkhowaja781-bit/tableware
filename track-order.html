@@ -1,105 +1,87 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Track Order | Tablero</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
-  <style>
-    :root { --primary:#1c1917; --accent:#9a6b3f; --bg:#faf8f5; --border:#e7e2db; --text:#292524; --muted:#78716c; --success:#15803d; --sale:#c2410c; }
-    * { margin:0; padding:0; box-sizing:border-box; }
-    body { font-family:'Inter',system-ui,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
-    header { background:#fff; border-bottom:1px solid var(--border); padding:14px 24px; }
-    .header-inner { max-width:700px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; }
-    .logo { font-family:'Playfair Display',serif; font-size:24px; font-weight:600; color:var(--primary); text-decoration:none; }
-    .logo span { color:var(--accent); }
-    a.back { color:var(--accent); text-decoration:none; font-size:14px; font-weight:500; }
-    .box { max-width:520px; margin:40px auto; background:#fff; border:1px solid var(--border); border-radius:14px; padding:28px 24px; }
-    h1 { font-family:'Playfair Display',serif; font-size:26px; margin-bottom:8px; }
-    .sub { color:var(--muted); font-size:14px; margin-bottom:20px; }
-    label { display:block; font-size:13px; font-weight:500; margin:12px 0 4px; }
-    input { width:100%; padding:11px 12px; border:1px solid var(--border); border-radius:8px; font:inherit; font-size:14px; }
-    button { margin-top:16px; width:100%; padding:13px; background:var(--primary); color:#fff; border:none; border-radius:8px; font-size:15px; font-weight:600; cursor:pointer; }
-    button:disabled { opacity:.6; }
-    .msg { margin-top:12px; font-size:14px; }
-    .msg.err { color:var(--sale); }
-    .result { margin-top:24px; border-top:1px solid var(--border); padding-top:20px; display:none; }
-    .result h2 { font-size:18px; margin-bottom:12px; }
-    .row { display:flex; justify-content:space-between; gap:12px; padding:8px 0; border-bottom:1px solid var(--border); font-size:14px; }
-    .row span:first-child { color:var(--muted); }
-    .status { display:inline-block; padding:4px 10px; border-radius:20px; background:#fef3c7; color:#92400e; font-size:13px; font-weight:600; }
-    .items { margin-top:12px; font-size:14px; }
-    .items li { margin:6px 0 6px 18px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Track Order | Tablero</title>
+<link rel="icon" href="logo.png.png" type="image/png" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#1c1917;--accent:#9a6b3f;--sale:#c2410c;--bg:#faf8f5;--border:#e7e2db;--text:#292524;--muted:#78716c;--success:#15803d}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;min-height:100vh}
+header{background:#fff;border-bottom:1px solid var(--border)}
+.header-inner{max-width:900px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;text-decoration:none}.logo img{height:44px;width:auto;display:block;object-fit:contain}
+nav a{color:var(--text);text-decoration:none;font-size:14px;font-weight:500;margin-left:16px}
+nav a:hover{color:var(--accent)}
+.wrap{max-width:520px;margin:40px auto;padding:0 20px}
+.card{background:#fff;border:1px solid var(--border);border-radius:14px;padding:28px 24px}
+.card h1{font-family:'Playfair Display',serif;font-size:26px;margin-bottom:8px}
+.card .sub{color:var(--muted);font-size:14px;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:500;margin:12px 0 4px}
+input{width:100%;padding:11px 12px;border:1px solid var(--border);border-radius:8px;font:inherit;font-size:14px}
+button.primary{width:100%;margin-top:18px;padding:13px;background:var(--primary);color:#fff;border:none;border-radius:8px;font-size:15px;font-weight:600;cursor:pointer}
+button.primary:disabled{opacity:.6}
+.msg{margin-top:12px;font-size:13px}.msg.err{color:var(--sale)}.msg.ok{color:var(--success)}
+.result{margin-top:20px;border-top:1px solid var(--border);padding-top:16px;display:none}
+.result h2{font-size:16px;margin-bottom:10px}
+.result .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;border-bottom:1px solid #f3f0eb}
+.result .row span:last-child{font-weight:500;text-align:right}
+.status{display:inline-block;padding:3px 10px;border-radius:12px;font-size:12px;font-weight:600;background:#fef3c7;color:#92400e}
+footer{text-align:center;padding:32px 16px;color:var(--muted);font-size:13px}
+</style>
 </head>
 <body>
-  <header>
-    <div class="header-inner">
-      <a href="index.html" class="logo">Tabl<span>ero</span></a>
-      <a href="index.html" class="back">← Back to shop</a>
-    </div>
-  </header>
-  <div class="box">
-    <h1>Track your order</h1>
-    <p class="sub">Enter your Order ID and the phone number used when ordering.</p>
-    <label>Order ID</label>
-    <input id="tOrderId" placeholder="e.g. TBL-XXXXYYYY" maxlength="30">
-    <label>Phone number</label>
-    <input id="tPhone" placeholder="03XX XXXXXXX" maxlength="15">
-    <button id="tBtn" onclick="trackOrder()">Track Order</button>
-    <div class="msg" id="tMsg"></div>
-    <div class="result" id="tResult">
-      <h2>Order details</h2>
-      <div class="row"><span>Order ID</span><span id="rId"></span></div>
-      <div class="row"><span>Status</span><span><span class="status" id="rStatus"></span></span></div>
-      <div class="row"><span>Customer</span><span id="rName"></span></div>
-      <div class="row"><span>Phone</span><span id="rPhone"></span></div>
-      <div class="row"><span>Address</span><span id="rAddress"></span></div>
-      <div class="row"><span>Payment</span><span id="rPay"></span></div>
-      <div class="row"><span>Total</span><span id="rTotal"></span></div>
-      <div class="row"><span>Courier</span><span id="rCourier"></span></div>
-      <div class="row"><span>Tracking #</span><span id="rTrack"></span></div>
-      <div class="items"><strong>Items</strong><ul id="rItems"></ul></div>
-    </div>
-  </div>
-  <script>
-    const SUPABASE_URL='https://fqlctwvbbyrmvynzztwa.supabase.co';
-    const SUPABASE_ANON_KEY='sb_publishable_BbssR-oIDkYhV2WSNcC6Iw_PY3G8T9-';
-    async function trackOrder(){
-      const oid=document.getElementById('tOrderId').value.trim();
-      const phone=document.getElementById('tPhone').value.trim();
-      const msg=document.getElementById('tMsg');
-      const result=document.getElementById('tResult');
-      result.style.display='none';
-      msg.textContent=''; msg.className='msg';
-      if(oid.length<4){ msg.textContent='Enter a valid Order ID.'; msg.className='msg err'; return; }
-      if(phone.length<10){ msg.textContent='Enter the phone used for the order.'; msg.className='msg err'; return; }
-      const btn=document.getElementById('tBtn'); btn.disabled=true; msg.textContent='Searching…';
-      try{
-        const url=SUPABASE_URL+'/rest/v1/orders?order_id=eq.'+encodeURIComponent(oid)+'&phone=eq.'+encodeURIComponent(phone)+'&select=*';
-        const res=await fetch(url,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
-        if(!res.ok) throw new Error('fail');
-        const rows=await res.json();
-        if(!rows.length){ msg.textContent='No order found. Check Order ID and phone.'; msg.className='msg err'; btn.disabled=false; return; }
-        const o=rows[0];
-        document.getElementById('rId').textContent=o.order_id;
-        document.getElementById('rStatus').textContent=o.status||'Pending';
-        document.getElementById('rName').textContent=o.customer_name||'';
-        document.getElementById('rPhone').textContent=o.phone||'';
-        document.getElementById('rAddress').textContent=(o.address||'')+(o.city?', '+o.city:'');
-        document.getElementById('rPay').textContent=o.payment_method||'';
-        document.getElementById('rTotal').textContent='Rs. '+Number(o.total_amount||0).toLocaleString('en-PK');
-        document.getElementById('rCourier').textContent=o.courier||'—';
-        document.getElementById('rTrack').textContent=o.tracking_number||'—';
-        const items=Array.isArray(o.products)?o.products:[];
-        document.getElementById('rItems').innerHTML=items.map(i=>'<li>'+ (i.name||'Item') +' × '+(i.qty||1)+' — Rs. '+Number(i.price||0).toLocaleString('en-PK')+'</li>').join('')||'<li>No items listed</li>';
-        result.style.display='block';
-        msg.textContent='';
-      }catch(e){
-        msg.textContent='Could not search right now. Try again.'; msg.className='msg err';
-      }
-      btn.disabled=false;
-    }
-  </script>
+<header><div class="header-inner">
+<a href="index.html" class="logo" aria-label="Tablero"><img src="logo.png.png" alt="Tablero" /></a>
+<nav><a href="index.html">Shop</a><a href="track-order.html">Track Order</a></nav>
+</div></header>
+<div class="wrap"><div class="card">
+<h1>Track your order</h1>
+<p class="sub">Enter Order ID and the phone number used at checkout.</p>
+<label>Order ID</label>
+<input id="orderId" placeholder="TBL-XXXX" maxlength="40">
+<label>Phone</label>
+<input id="phone" placeholder="03XX XXXXXXX" maxlength="15">
+<button class="primary" id="btn" onclick="trackOrder()">Track Order</button>
+<div class="msg" id="msg"></div>
+<div class="result" id="result"></div>
+</div></div>
+<footer>© 2026 Tablero · <a href="index.html" style="color:inherit">Back to shop</a></footer>
+<script>
+const SUPABASE_URL='https://fqlctwvbbyrmvynzztwa.supabase.co';
+const SUPABASE_ANON_KEY='sb_publishable_BbssR-oIDkYhV2WSNcC6Iw_PY3G8T9-';
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function trackOrder(){
+  const orderId=document.getElementById('orderId').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  const msg=document.getElementById('msg');
+  const result=document.getElementById('result');
+  const btn=document.getElementById('btn');
+  result.style.display='none';msg.textContent='';msg.className='msg';
+  if(orderId.length<4){msg.textContent='Enter a valid Order ID.';msg.className='msg err';return;}
+  if(phone.length<10){msg.textContent='Enter the phone used at checkout.';msg.className='msg err';return;}
+  btn.disabled=true;msg.textContent='Searching…';
+  try{
+    const url=SUPABASE_URL+'/rest/v1/orders?select=*&order_id=eq.'+encodeURIComponent(orderId)+'&phone=eq.'+encodeURIComponent(phone)+'&limit=1';
+    const res=await fetch(url,{headers:{apikey:SUPABASE_ANON_KEY,Authorization:'Bearer '+SUPABASE_ANON_KEY}});
+    if(!res.ok)throw new Error(await res.text());
+    const rows=await res.json();
+    if(!rows||!rows.length){msg.textContent='No order found. Check Order ID and phone.';msg.className='msg err';btn.disabled=false;return;}
+    const o=rows[0];msg.textContent='Order found.';msg.className='msg ok';
+    const items=(o.products||[]).map(p=>'• '+esc(p.name)+' × '+p.qty).join('<br>')||'—';
+    result.innerHTML='<h2>Order '+esc(o.order_id)+'</h2>'+
+      '<div class="row"><span>Status</span><span class="status">'+esc(o.status||'Pending')+'</span></div>'+
+      '<div class="row"><span>Customer</span><span>'+esc(o.customer_name)+'</span></div>'+
+      '<div class="row"><span>Phone</span><span>'+esc(o.phone)+'</span></div>'+
+      '<div class="row"><span>City</span><span>'+esc(o.city)+'</span></div>'+
+      '<div class="row"><span>Payment</span><span>'+esc(o.payment_method)+'</span></div>'+
+      '<div class="row"><span>Total</span><span>Rs. '+Number(o.total_amount||0).toLocaleString('en-PK')+'</span></div>'+
+      '<div class="row"><span>Items</span><span style="text-align:left">'+items+'</span></div>';
+    result.style.display='block';
+  }catch(e){console.error(e);msg.textContent='Could not search. Try again.';msg.className='msg err';}
+  btn.disabled=false;
+}
+</script>
 </body>
 </html>

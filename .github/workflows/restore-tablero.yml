@@ -1,0 +1,58 @@
+name: Restore Tablero site
+on:
+  workflow_dispatch:
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore site files
+        run: |
+          set -euo pipefail
+          GOOD=60f71e4f6acaa8488d6e20bcff83515a6d198219
+          git checkout "$GOOD" -- index.html track-order.html
+          # Point favicons at clean SVG assets already on main
+          python3 << 'PY'
+          from pathlib import Path
+          p = Path('index.html')
+          html = p.read_text(encoding='utf-8')
+          old = '''<link rel="icon" href="logo.png.png" type="image/png" />
+<link rel="apple-touch-icon" href="logo.png.png" />'''
+          new = '''<link rel="icon" href="favicon.svg" type="image/svg+xml" sizes="any" />
+<link rel="apple-touch-icon" href="apple-touch-icon.svg" />
+<link rel="alternate icon" href="favicon.svg" />'''
+          if old in html:
+              html = html.replace(old, new, 1)
+          elif 'favicon.svg' not in html:
+              html = html.replace(
+                  '<meta charset="UTF-8">',
+                  '<meta charset="UTF-8">\n' + new,
+                  1,
+              )
+          # Drop accidental chunk markers if any remain
+          html = html.replace('<!-- REST_OF_FILE_CONTINUES_IN_NEXT_PUSH -->', '')
+          p.write_text(html, encoding='utf-8')
+          print('index.html bytes:', p.stat().st_size)
+          PY
+          rm -f site-data.b64 site-part0.b64
+          # Sanity: full site should be well over 20KB
+          size=$(wc -c < index.html)
+          echo "Restored index.html size=$size"
+          test "$size" -gt 20000
+      - name: Commit and push
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html track-order.html
+          git add -u site-data.b64 site-part0.b64 || true
+          if git diff --cached --quiet; then
+            echo "Nothing to commit"
+            exit 0
+          fi
+          git commit -m "Restore full Tablero site (index + track-order) from 60f71e4; drop broken b64 loader"
+          git push

@@ -1,6 +1,14 @@
 name: Restore Tablero site
 on:
   workflow_dispatch:
+    inputs:
+      confirm:
+        description: Run restore
+        required: false
+        default: "yes"
+  push:
+    branches:
+      - restore-run
 jobs:
   restore:
     runs-on: ubuntu-latest
@@ -10,12 +18,16 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          # Always restore onto main
+          ref: main
+          token: ${{ secrets.GITHUB_TOKEN }}
       - name: Restore site files
         run: |
           set -euo pipefail
+          git checkout main
+          git pull origin main
           GOOD=60f71e4f6acaa8488d6e20bcff83515a6d198219
           git checkout "$GOOD" -- index.html track-order.html
-          # Point favicons at clean SVG assets already on main
           python3 << 'PY'
           from pathlib import Path
           p = Path('index.html')
@@ -33,17 +45,15 @@ jobs:
                   '<meta charset="UTF-8">\n' + new,
                   1,
               )
-          # Drop accidental chunk markers if any remain
           html = html.replace('<!-- REST_OF_FILE_CONTINUES_IN_NEXT_PUSH -->', '')
           p.write_text(html, encoding='utf-8')
           print('index.html bytes:', p.stat().st_size)
           PY
           rm -f site-data.b64 site-part0.b64
-          # Sanity: full site should be well over 20KB
           size=$(wc -c < index.html)
           echo "Restored index.html size=$size"
           test "$size" -gt 20000
-      - name: Commit and push
+      - name: Commit and push to main
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
@@ -55,4 +65,4 @@ jobs:
             exit 0
           fi
           git commit -m "Restore full Tablero site (index + track-order) from 60f71e4; drop broken b64 loader"
-          git push
+          git push origin HEAD:main

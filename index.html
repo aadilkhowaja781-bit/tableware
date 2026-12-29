@@ -25,6 +25,7 @@
       } catch (e) { lastErr = e; }
     }
     if (!html) throw lastErr || "fetch failed";
+
     html = html
       .replace("Holiday Sale — Up to 45% Off | Free delivery in Tando Allahyar on orders over Rs. 8,000 | Since 1980",
                "Free delivery in Tando Allahyar on orders over Rs. 8,000 | Family-run since 1980")
@@ -36,6 +37,28 @@
       .replace("<h2>Sale Products</h2>", "<h2>Our Products</h2>")
       .replace('<option value="discount">Highest Discount</option>',
                '<option value="discount">Best Value</option>');
+
+    var igBlock =
+      '<div style="margin:16px 0 8px;padding:16px;border:1px solid #e7e2db;border-radius:12px;background:#faf8f5;text-align:center">' +
+      '<p style="font-weight:600;margin:0 0 6px;color:#1c1917">Want exclusive discounts?</p>' +
+      '<p style="font-size:13px;color:#78716c;margin:0 0 12px;line-height:1.45">Follow us on Instagram for early sale alerts, new arrivals &amp; follower-only offers. Stay connected so you never miss a deal.</p>' +
+      '<a href="https://www.instagram.com/tablerocrockery/" target="_blank" rel="noopener" ' +
+      'style="display:inline-block;width:100%;box-sizing:border-box;padding:12px 16px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:14px">' +
+      '📸 Follow @tablerocrockery</a>' +
+      '<p style="font-size:11px;color:#a8a29e;margin:10px 0 0">Follow now — offers are announced on Instagram first</p>' +
+      '</div>';
+
+    html = html.replace(
+      'onclick="openOrderWhatsApp()">📱 Send order on WhatsApp</button>',
+      'onclick="openOrderWhatsApp()">📱 Send order on WhatsApp</button>' + igBlock
+    );
+
+    html = html.replace(
+      '<div class="footer-col"><h4>Visit Us</h4><p>Tando Allahyar, Sindh, Pakistan</p><p>Open daily · WhatsApp: 0332 7956037</p></div>',
+      '<div class="footer-col"><h4>Visit Us</h4><p>Tando Allahyar, Sindh, Pakistan</p><p>Open daily · WhatsApp: 0332 7956037</p>' +
+      '<p style="margin-top:8px"><a href="https://www.instagram.com/tablerocrockery/" target="_blank" rel="noopener" style="color:#e7e5e4">Instagram @tablerocrockery</a></p></div>'
+    );
+
     document.open();
     document.write(html);
     document.close();

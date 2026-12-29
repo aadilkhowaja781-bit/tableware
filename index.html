@@ -6,7 +6,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.svg" />
 <title>Tablero | Crockery &amp; Kitchenware – Tando Allahyar</title>
 <meta name="google-site-verification" content="7jiZJwfY1Lvnv0TYWq6Z2j5P-tPzs-xGSXmcdg6t8so" />
-<meta name="description" content="Tablero family-run crockery store in Tando Allahyar since 1980.">
+<meta name="description" content="Tablero family-run crockery store in Tando Allahyar since 1984.">
 </head><body>
 <p style="font-family:system-ui;text-align:center;padding:48px;color:#666">Loading Tablero…</p>
 <script>
@@ -28,7 +28,7 @@
 
     html = html
       .replace("Holiday Sale — Up to 45% Off | Free delivery in Tando Allahyar on orders over Rs. 8,000 | Since 1980",
-               "Free delivery in Tando Allahyar on orders over Rs. 8,000 | Family-run since 1980")
+               "Free delivery in Tando Allahyar on orders over Rs. 8,000 | Family-run since 1984")
       .replace('<a href="#">Dinner Sets</a><a href="#">Glassware</a><a href="#">Tray Sets</a><a href="#" class="active">Sale</a>',
                '<a href="#products" class="active">Products</a><a href="#">Dinner Sets</a><a href="#">Glassware</a><a href="#">Tray Sets</a>')
       .replace('<div class="sale-badge">HOLIDAY SALE</div>\n', "")
@@ -37,6 +37,11 @@
       .replace("<h2>Sale Products</h2>", "<h2>Our Products</h2>")
       .replace('<option value="discount">Highest Discount</option>',
                '<option value="discount">Best Value</option>');
+
+    html = html
+      .replace(/since 1980/gi, "since 1984")
+      .replace(/Since 1980/g, "Since 1984")
+      .replace(/Family-run since 1980/g, "Family-run since 1984");
 
     var igBlock =
       '<div style="margin:16px 0 8px;padding:16px;border:1px solid #e7e2db;border-radius:12px;background:#faf8f5;text-align:center">' +

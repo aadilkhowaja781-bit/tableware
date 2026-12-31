@@ -8,67 +8,25 @@
 <meta name="google-site-verification" content="7jiZJwfY1Lvnv0TYWq6Z2j5P-tPzs-xGSXmcdg6t8so" />
 <meta name="description" content="Tablero family-run crockery store in Tando Allahyar since 1984.">
 </head><body>
-<p style="font-family:system-ui;text-align:center;padding:48px;color:#666">Loading Tablero…</p>
+<p style="font-family:Georgia,serif;text-align:center;padding:48px;color:#5c534a">Opening the shop…</p>
 <script>
-(async function () {
+(async function(){
   try {
-    var urls = [
-      "https://cdn.jsdelivr.net/gh/aadilkhowaja781-bit/tableware@4ce31ea4237b48e3f34196fea30b97f8614b2dba/index.html",
-      "https://raw.githubusercontent.com/aadilkhowaja781-bit/tableware/4ce31ea4237b48e3f34196fea30b97f8614b2dba/index.html"
-    ];
-    var html = null, lastErr = null;
-    for (var i = 0; i < urls.length; i++) {
-      try {
-        var r = await fetch(urls[i], { cache: "no-store" });
-        if (r.ok) { html = await r.text(); break; }
-        lastErr = "HTTP " + r.status;
-      } catch (e) { lastErr = e; }
+    var parts = [];
+    for (var i = 0; i < 4; i++) {
+      var t = await (await fetch("site_p" + i + ".b64?v=human1")).text();
+      parts.push(t.trim());
     }
-    if (!html) throw lastErr || "fetch failed";
-
-    html = html
-      .replace("Holiday Sale — Up to 45% Off | Free delivery in Tando Allahyar on orders over Rs. 8,000 | Since 1980",
-               "Free delivery in Tando Allahyar on orders over Rs. 8,000 | Family-run since 1984")
-      .replace('<a href="#">Dinner Sets</a><a href="#">Glassware</a><a href="#">Tray Sets</a><a href="#" class="active">Sale</a>',
-               '<a href="#products" class="active">Products</a><a href="#">Dinner Sets</a><a href="#">Glassware</a><a href="#">Tray Sets</a>')
-      .replace('<div class="sale-badge">HOLIDAY SALE</div>\n', "")
-      .replace('<div class="sale-badge">HOLIDAY SALE</div>', "")
-      .replace("Shop the Sale", "Shop Now")
-      .replace("<h2>Sale Products</h2>", "<h2>Our Products</h2>")
-      .replace('<option value="discount">Highest Discount</option>',
-               '<option value="discount">Best Value</option>');
-
-    html = html
-      .replace(/since 1980/gi, "since 1984")
-      .replace(/Since 1980/g, "Since 1984")
-      .replace(/Family-run since 1980/g, "Family-run since 1984");
-
-    var igBlock =
-      '<div style="margin:16px 0 8px;padding:16px;border:1px solid #e7e2db;border-radius:12px;background:#faf8f5;text-align:center">' +
-      '<p style="font-weight:600;margin:0 0 6px;color:#1c1917">Want exclusive discounts?</p>' +
-      '<p style="font-size:13px;color:#78716c;margin:0 0 12px;line-height:1.45">Follow us on Instagram for early sale alerts, new arrivals &amp; follower-only offers. Stay connected so you never miss a deal.</p>' +
-      '<a href="https://www.instagram.com/tablerocrockery/" target="_blank" rel="noopener" ' +
-      'style="display:inline-block;width:100%;box-sizing:border-box;padding:12px 16px;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;text-decoration:none;border-radius:8px;font-weight:600;font-size:14px">' +
-      '📸 Follow @tablerocrockery</a>' +
-      '<p style="font-size:11px;color:#a8a29e;margin:10px 0 0">Follow now — offers are announced on Instagram first</p>' +
-      '</div>';
-
-    html = html.replace(
-      'onclick="openOrderWhatsApp()">📱 Send order on WhatsApp</button>',
-      'onclick="openOrderWhatsApp()">📱 Send order on WhatsApp</button>' + igBlock
-    );
-
-    html = html.replace(
-      '<div class="footer-col"><h4>Visit Us</h4><p>Tando Allahyar, Sindh, Pakistan</p><p>Open daily · WhatsApp: 0332 7956037</p></div>',
-      '<div class="footer-col"><h4>Visit Us</h4><p>Tando Allahyar, Sindh, Pakistan</p><p>Open daily · WhatsApp: 0332 7956037</p>' +
-      '<p style="margin-top:8px"><a href="https://www.instagram.com/tablerocrockery/" target="_blank" rel="noopener" style="color:#e7e5e4">Instagram @tablerocrockery</a></p></div>'
-    );
-
-    document.open();
-    document.write(html);
-    document.close();
+    var b64 = parts.join("");
+    var bin = atob(b64);
+    var bytes = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    var ds = new DecompressionStream("gzip");
+    var stream = new Blob([bytes]).stream().pipeThrough(ds);
+    var html = await new Response(stream).text();
+    document.open(); document.write(html); document.close();
   } catch (e) {
-    document.body.innerHTML = '<p style="font-family:system-ui;text-align:center;padding:48px;color:#c00">Could not load site. Please refresh.<br><small>' + e + '</small></p>';
+    document.body.innerHTML = '<p style="font-family:system-ui;text-align:center;padding:40px">Could not load. '+e+'</p>';
   }
 })();
 </script>

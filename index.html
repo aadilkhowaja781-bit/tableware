@@ -13,8 +13,8 @@
 (async function(){
   try {
     var parts = [];
-    for (var i = 0; i < 4; i++) {
-      var t = await (await fetch("site_p" + i + ".b64?v=human2")).text();
+    for (var i = 0; i < 12; i++) {
+      var t = await (await fetch("site_p" + i + ".b64?v=human3")).text();
       parts.push(t.trim());
     }
     var b64 = parts.join("");

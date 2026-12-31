@@ -13,5 +13,464 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <style>
-/* styles and rest of file - truncated for tool, will fix properly */
-</style></head><body><p>Loading full site...</p></body></html>
+:root{
+  --paper:#f7f3ec;
+  --paper-2:#efe8dc;
+  --ink:#2a2118;
+  --ink-soft:#5c534a;
+  --muted:#8a8178;
+  --line:#ddd4c7;
+  --line-strong:#c9bba8;
+  --clay:#9c5b3f;
+  --clay-deep:#7a3f2a;
+  --forest:#2f4a3a;
+  --forest-soft:#3d5c4a;
+  --gold:#c9a227;
+  --sale:#a63d1b;
+  --ok:#2f6b4f;
+  --shadow:0 8px 28px rgba(42,33,24,.08);
+  --radius:3px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"Source Sans 3",system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgba(156,91,63,.05), transparent 45%),
+    radial-gradient(ellipse at 90% 20%, rgba(47,74,58,.04), transparent 40%),
+    var(--paper);
+  line-height:1.5;
+}
+h1,h2,h3,h4,.logo-text,.hero-title{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.02em}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+img{max-width:100%;display:block}
+.wrap{width:min(1120px,92vw);margin:0 auto}
+.topbar{
+  background:var(--forest);
+  color:#f3efe6;
+  font-size:13px;
+  padding:8px 0;
+  text-align:center;
+}
+.header{
+  position:sticky;top:0;z-index:40;
+  background:rgba(247,243,236,.92);
+  backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 0}
+.logo{display:flex;align-items:center;gap:10px}
+.logo img{height:42px;width:auto}
+.logo-text{font-size:22px;color:var(--forest)}
+nav{display:flex;gap:18px;font-size:14px;color:var(--ink-soft)}
+nav a:hover{color:var(--clay)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.search-wrap{position:relative}
+.search-wrap input{
+  width:180px;padding:8px 12px 8px 32px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:13px
+}
+.search-wrap::before{content:"🔍";position:absolute;left:10px;top:50%;transform:translateY(-50%);font-size:12px;opacity:.5}
+.cart-btn{
+  border:1px solid var(--line-strong);background:#fff;padding:8px 12px;border-radius:var(--radius);cursor:pointer;font-size:13px
+}
+.cart-btn:hover{border-color:var(--clay);color:var(--clay)}
+.hero{
+  display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;
+  padding:48px 0 36px
+}
+.hero-kicker{font-size:13px;text-transform:uppercase;letter-spacing:.12em;color:var(--clay);margin:0 0 10px}
+.hero-title{font-size:clamp(32px,4.5vw,48px);line-height:1.1;margin:0 0 14px;color:var(--ink)}
+.hero-text{color:var(--ink-soft);font-size:17px;max-width:38ch;margin:0 0 22px}
+.hero-cta{
+  display:inline-block;background:var(--forest);color:#f7f3ec;padding:12px 22px;border-radius:var(--radius);font-weight:600;font-size:15px
+}
+.hero-cta:hover{background:var(--forest-soft)}
+.hero-side{
+  background:linear-gradient(160deg,var(--paper-2),#e8dfd0);
+  border:1px solid var(--line);
+  border-radius:4px;
+  padding:28px 24px;
+  box-shadow:var(--shadow);
+}
+.hero-side h3{margin:0 0 8px;font-size:20px}
+.hero-side p{margin:0;color:var(--ink-soft);font-size:14px}
+.section{padding:28px 0 48px}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:16px;margin-bottom:18px}
+.section-head h2{margin:0;font-size:28px}
+.section-head p{margin:0;color:var(--ink-soft);font-size:14px}
+.filters{
+  display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:18px;padding:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)
+}
+.filter-group{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.filter-group label{font-size:13px;color:var(--ink-soft);display:flex;align-items:center;gap:4px;cursor:pointer}
+.price-range{display:flex;gap:6px;align-items:center}
+.price-range input{width:72px;padding:6px;border:1px solid var(--line);border-radius:2px;font-size:13px;background:#fff}
+select,button.filter-btn{
+  padding:7px 10px;border:1px solid var(--line);border-radius:var(--radius);background:#fff;font-size:13px;cursor:pointer
+}
+.product-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:18px 16px
+}
+.product-card{
+  background:#fff;border:1px solid var(--line);border-radius:3px;overflow:hidden;display:flex;flex-direction:column
+}
+.product-card:nth-child(3n){border-color:var(--line-strong)}
+.product-image{position:relative;aspect-ratio:1;background:var(--paper-2);cursor:pointer;overflow:hidden}
+.product-image img{width:100%;height:100%;object-fit:cover;transition:transform .35s ease}
+.product-image:hover img{transform:scale(1.04)}
+.badge{
+  position:absolute;top:10px;left:10px;background:var(--sale);color:#fff;font-size:11px;font-weight:700;padding:3px 8px;border-radius:2px
+}
+.product-info{padding:12px 14px 14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.product-collection{font-size:11px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+.product-name{font-size:15px;font-weight:600;margin:0;cursor:pointer;line-height:1.3}
+.product-name:hover{color:var(--clay)}
+.product-meta{font-size:12px;color:var(--muted)}
+.product-price{display:flex;align-items:baseline;gap:8px;margin:4px 0}
+.price-current{font-size:17px;font-weight:700;color:var(--ink)}
+.price-original{font-size:13px;color:var(--ink-soft);text-decoration:line-through}
+.stock{font-size:12px;color:var(--ok)}
+.card-rating{font-size:13px;color:var(--gold);min-height:18px}
+.product-info .view-reviews,.product-info .add-to-cart{
+  margin-top:6px;padding:8px 10px;border-radius:var(--radius);font-size:13px;cursor:pointer;border:1px solid var(--line)
+}
+.product-info .view-reviews{background:transparent;color:var(--ink-soft)}
+.product-info .add-to-cart{background:var(--forest);color:#f7f3ec;border-color:var(--forest);font-weight:600}
+.product-info .add-to-cart:hover{background:var(--forest-soft)}
+.cart-drawer{
+  position:fixed;top:0;right:0;width:min(380px,100vw);height:100%;background:#fff;z-index:200;
+  box-shadow:-8px 0 32px rgba(0,0,0,.12);transform:translateX(100%);transition:transform .28s ease;display:flex;flex-direction:column
+}
+.cart-drawer.open{transform:translateX(0)}
+.cart-head{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-bottom:1px solid var(--line)}
+.cart-head h3{margin:0;font-size:18px}
+.cart-close{border:none;background:transparent;font-size:20px;cursor:pointer}
+.cart-body{flex:1;overflow:auto;padding:12px 18px}
+.cart-item{display:flex;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.cart-item img{width:64px;height:64px;object-fit:cover;border-radius:2px}
+.cart-item-info{flex:1}
+.cart-item-name{font-size:14px;font-weight:600;margin:0 0 4px}
+.cart-item-price{font-size:14px;color:var(--ink);font-weight:600}
+.cart-item-qty{font-size:12px;color:var(--muted)}
+.cart-remove{border:none;background:transparent;color:var(--sale);cursor:pointer;font-size:12px}
+.cart-foot{padding:14px 18px;border-top:1px solid var(--line)}
+.cart-total{display:flex;justify-content:space-between;font-weight:700;margin-bottom:12px}
+.checkout-btn{
+  width:100%;padding:12px;background:var(--forest);color:#fff;border:none;border-radius:var(--radius);font-weight:600;cursor:pointer
+}
+.cart-overlay{position:fixed;inset:0;background:rgba(42,33,24,.35);z-index:180;display:none}
+.cart-overlay.open{display:block}
+.pd-modal,.rv-modal,.co-modal{position:fixed;inset:0;background:rgba(42,33,24,.45);z-index:350;display:none;align-items:center;justify-content:center;padding:16px}
+.pd-modal.open,.rv-modal.open,.co-modal.open{display:flex}
+.pd-box{
+  background:#fff;border-radius:4px;max-width:720px;width:100%;max-height:90vh;overflow:auto;
+  display:grid;grid-template-columns:1fr 1fr;gap:0;position:relative
+}
+.pd-box img{width:100%;height:100%;min-height:280px;object-fit:cover}
+.pd-info{padding:24px 22px}
+.pd-close{position:absolute;top:10px;right:12px;border:none;background:#fff;width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:16px;z-index:2}
+.pd-actions{display:flex;gap:8px;margin-top:14px}
+.pd-actions button{flex:1;padding:10px;border-radius:var(--radius);cursor:pointer;font-size:14px}
+.pd-actions .add-to-cart{background:var(--forest);color:#fff;border:none;font-weight:600}
+.pd-actions .view-reviews{background:transparent;border:1px solid var(--line)}
+.rv-box,.co-box{
+  background:#fff;border-radius:4px;max-width:480px;width:100%;max-height:90vh;overflow:auto;padding:22px 20px;position:relative
+}
+.rv-close,.co-close{position:absolute;top:10px;right:12px;border:none;background:transparent;font-size:18px;cursor:pointer}
+.rv-item{padding:12px 0;border-bottom:1px solid var(--line)}
+.rv-item .stars{color:var(--gold);font-size:14px}
+.rv-item h4{margin:4px 0;font-size:15px}
+.rv-item p{margin:0;font-size:14px;color:var(--ink-soft)}
+.rv-meta{font-size:12px;color:var(--muted);margin-top:4px}
+.rv-form label,.co-form label{display:block;font-size:13px;margin:10px 0 4px;color:var(--ink-soft)}
+.rv-form input,.rv-form textarea,.co-form input,.co-form textarea,.co-form select{
+  width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:var(--radius);font-size:14px
+}
+.rv-form textarea,.co-form textarea{min-height:72px;resize:vertical}
+#rvPick{display:flex;gap:4px;margin:6px 0}
+#rvPick button{border:none;background:transparent;font-size:22px;cursor:pointer;color:#ccc}
+#rvPick button.on{color:var(--gold)}
+.rv-msg,.co-msg{font-size:13px;margin-top:8px;min-height:18px}
+.rv-msg.err,.co-msg.err{color:var(--sale)}.rv-msg.ok,.co-msg.ok{color:var(--ok)}
+.rv-submit,.co-place{
+  width:100%;margin-top:12px;padding:11px;background:var(--forest);color:#fff;border:none;border-radius:var(--radius);font-weight:600;cursor:pointer
+}
+.footer{
+  background:var(--ink);color:#d9d0c4;padding:36px 0 24px;margin-top:24px;font-size:14px
+}
+.footer a{color:#e8dfd0}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:24px}
+.footer h4{color:#f7f3ec;margin:0 0 10px;font-size:15px}
+.cookie-banner{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);width:min(560px,92vw);
+  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-radius:4px;padding:14px 16px;z-index:400;display:none
+}
+.cookie-banner.open{display:block}
+.cookie-text{font-size:13px;color:var(--ink-soft);margin:0 0 10px}
+.cookie-actions{display:flex;gap:8px;justify-content:flex-end}
+.cookie-actions button{padding:8px 14px;border-radius:var(--radius);cursor:pointer;font-size:13px}
+.cookie-accept{background:var(--forest);color:#fff;border:none}
+.cookie-decline{background:transparent;border:1px solid var(--line)}
+.toast{
+  position:fixed;bottom:24px;right:24px;background:var(--ink);color:#fff;padding:10px 16px;border-radius:4px;font-size:13px;z-index:500;opacity:0;transition:opacity .25s;pointer-events:none
+}
+.toast.show{opacity:1}
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;padding-top:28px}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
+  .pd-box{grid-template-columns:1fr}
+  nav{display:none}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .product-grid{grid-template-columns:1fr}
+  .search-wrap input{width:120px}
+}
+</style>
+</head>
+<body>
+<div class="topbar">Free delivery in Tando Allahyar on orders over Rs. 8,000 · Family-run since 1984</div>
+<header class="header">
+  <div class="wrap header-inner">
+    <a href="#" class="logo" aria-label="Tablero"><img src="logo.png.png" alt="Tablero" /><span class="logo-text">Tablero</span></a>
+    <nav>
+      <a href="#shop">Shop</a>
+      <a href="#about">About</a>
+      <a href="track-order.html">Track order</a>
+    </nav>
+    <div class="header-actions">
+      <div class="search-wrap"><input type="search" id="searchInput" placeholder="Search…" oninput="filterProducts()" /></div>
+      <button type="button" class="cart-btn" onclick="toggleCart()">Cart <span id="cartCount">0</span></button>
+    </div>
+  </div>
+</header>
+
+<section class="wrap hero">
+  <div>
+    <p class="hero-kicker">Tando Allahyar · Est. 1984</p>
+    <h1 class="hero-title">Crockery & kitchenware for everyday tables</h1>
+    <p class="hero-text">Dinner sets, glassware, trays, flasks and cutlery — chosen for homes that cook and host. Family-run store in Tando Allahyar.</p>
+    <a class="hero-cta" href="#shop">Browse the shop</a>
+  </div>
+  <div class="hero-side">
+    <h3>Why Tablero</h3>
+    <p>We stock practical pieces you will use every day — solid sets, clear glass, and trays that last. Order online; we confirm on WhatsApp and deliver in Tando Allahyar and nearby.</p>
+  </div>
+</section>
+
+<section class="wrap section" id="shop">
+  <div class="section-head">
+    <div>
+      <h2>Shop</h2>
+      <p><span id="productCount">0</span> products</p>
+    </div>
+    <select id="sortSelect" onchange="sortProducts()">
+      <option value="recommended">Recommended</option>
+      <option value="price-low">Price: Low to High</option>
+      <option value="price-high">Price: High to Low</option>
+      <option value="name">Name A–Z</option>
+    </select>
+  </div>
+  <div class="filters">
+    <div class="filter-group" id="catFilters">
+      <label><input type="checkbox" value="Dinner Sets" checked onchange="filterProducts()" /> Dinner Sets</label>
+      <label><input type="checkbox" value="Glassware" checked onchange="filterProducts()" /> Glassware</label>
+      <label><input type="checkbox" value="Tray Sets" checked onchange="filterProducts()" /> Tray Sets</label>
+      <label><input type="checkbox" value="Flasks" checked onchange="filterProducts()" /> Flasks</label>
+      <label><input type="checkbox" value="Lunch Boxes" checked onchange="filterProducts()" /> Lunch Boxes</label>
+      <label><input type="checkbox" value="Cutlery" checked onchange="filterProducts()" /> Cutlery</label>
+    </div>
+    <div class="price-range">
+      <input type="number" id="minPrice" value="0" min="0" onchange="filterProducts()" />
+      <span>–</span>
+      <input type="number" id="maxPrice" value="80000" min="0" onchange="filterProducts()" />
+    </div>
+    <button type="button" class="filter-btn" onclick="resetFilters()">Reset</button>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</section>
+
+<section class="wrap section" id="about">
+  <div class="section-head">
+    <h2>About Tablero</h2>
+  </div>
+  <p style="max-width:62ch;color:var(--ink-soft);margin:0">Tablero is a family-run crockery and kitchenware store in Tando Allahyar, Sindh. We have been serving homes since 1984 — dinner sets, glassware, trays, flasks and cutlery chosen for daily use and guests. Order online; we confirm by phone or WhatsApp.</p>
+</section>
+
+<footer class="footer">
+  <div class="wrap footer-grid">
+    <div>
+      <h4>Tablero</h4>
+      <p>Family-run crockery store in Tando Allahyar since 1984.</p>
+      <p style="margin-top:8px"><a href="https://www.instagram.com/tablerocrockery" target="_blank" rel="noopener">Instagram @tablerocrockery</a></p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <p><a href="#shop">All products</a></p>
+      <p><a href="track-order.html">Track order</a></p>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>WhatsApp: <a href="https://wa.me/923327956037">+92 332 7956037</a></p>
+      <p>Tando Allahyar, Pakistan</p>
+    </div>
+  </div>
+</footer>
+
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-head"><h3>Your Cart</h3><button type="button" class="cart-close" onclick="toggleCart()">✕</button></div>
+  <div class="cart-body" id="cartBody"><p style="color:var(--muted)">Your cart is empty</p></div>
+  <div class="cart-foot">
+    <div class="cart-total"><span>Total</span><span id="cartTotal">Rs. 0</span></div>
+    <button type="button" class="checkout-btn" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- checkout / reviews / product modals kept with same IDs for JS -->
+<div class="co-modal" id="coModal" onclick="if(event.target===this)closeCheckout()">
+  <div class="co-box">
+    <button class="co-close" type="button" onclick="closeCheckout()">✕</button>
+    <div id="coForm">
+      <h2 style="margin:0 0 6px;font-size:22px">Checkout</h2>
+      <p style="margin:0 0 12px;color:var(--ink-soft);font-size:14px">Enter your details. We will confirm on WhatsApp/phone.</p>
+      <p style="font-weight:600;margin:0 0 12px">Order total: <span id="coTotal">Rs. 0</span></p>
+      <div class="co-form">
+        <label>Full name</label><input id="coName" autocomplete="name" />
+        <label>Phone</label><input id="coPhone" autocomplete="tel" />
+        <label>Email (optional)</label><input id="coEmail" type="email" autocomplete="email" />
+        <label>City</label><input id="coCity" value="Tando Allahyar" />
+        <label>Full address</label><textarea id="coAddress"></textarea>
+        <label>Payment</label>
+        <select id="coPay"><option value="Cash on Delivery">Cash on Delivery</option><option value="Bank Transfer">Bank Transfer</option></select>
+        <label>Notes (optional)</label><textarea id="coNotes"></textarea>
+      </div>
+      <p class="co-msg" id="coMsg"></p>
+      <button type="button" class="co-place" id="coPlaceBtn" onclick="placeOrder()">Place Order</button>
+    </div>
+    <div id="coDone" style="display:none">
+      <h2 style="margin:0 0 8px;font-size:22px">Order placed</h2>
+      <p style="margin:0 0 6px">Your order ID is <strong id="coOrderId"></strong></p>
+      <p style="margin:0 0 14px;color:var(--ink-soft);font-size:14px">We will confirm on WhatsApp shortly.</p>
+      <p style="font-weight:600;margin:0 0 6px">Want exclusive discounts?</p>
+      <p style="font-size:13px;color:var(--ink-soft);margin:0 0 12px;line-height:1.45">Follow us on Instagram for early sale alerts, new arrivals and follower-only offers.</p>
+      <p style="margin:0 0 16px"><a href="https://www.instagram.com/tablerocrockery" target="_blank" rel="noopener" style="display:inline-block;background:linear-gradient(45deg,#f09433,#e6683c,#dc2743,#cc2366,#bc1888);color:#fff;padding:10px 16px;border-radius:4px;font-weight:600;font-size:14px">Follow @tablerocrockery</a></p>
+      <button type="button" class="co-place" onclick="closeCheckout()">Done</button>
+    </div>
+  </div>
+</div>
+
+<div class="pd-modal" id="pdModal" onclick="if(event.target===this)closeProduct()">
+  <div class="pd-box">
+    <button class="pd-close" type="button" onclick="closeProduct()">✕</button>
+    <img id="pdImg" alt="">
+    <div class="pd-info">
+      <div class="product-collection" id="pdCollection"></div>
+      <h2 id="pdName"></h2>
+      <div class="card-rating" id="pdRating"></div>
+      <div class="product-meta" id="pdMeta"></div>
+      <div class="product-price"><span class="price-current" id="pdPrice"></span><span class="price-original" id="pdOriginal" style="display:none"></span></div>
+      <p id="pdDesc" style="font-size:14px;color:var(--ink-soft);margin:10px 0 14px;line-height:1.5"></p>
+      <div class="stock" id="pdStock"></div>
+      <div class="pd-actions">
+        <button type="button" class="add-to-cart" id="pdAddBtn">Add to cart</button>
+        <button type="button" class="view-reviews" id="pdReviewsBtn">Reviews</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="rv-modal" id="rvModal" onclick="if(event.target===this)closeReviews()">
+  <div class="rv-box">
+    <button class="rv-close" type="button" onclick="closeReviews()">✕</button>
+    <h2 id="rvTitle" style="margin:0 0 4px;font-size:20px"></h2>
+    <p id="rvSub" style="margin:0 0 14px;color:var(--ink-soft);font-size:14px"></p>
+    <div id="rvList"></div>
+    <hr style="border:none;border-top:1px solid var(--line);margin:16px 0" />
+    <h3 style="margin:0 0 8px;font-size:16px">Write a review</h3>
+    <div class="rv-form">
+      <label>Your name</label><input id="rvName" />
+      <label>Rating</label><div id="rvPick"></div>
+      <label>Title</label><input id="rvTitleIn" />
+      <label>Comment</label><textarea id="rvComment"></textarea>
+    </div>
+    <p class="rv-msg" id="rvMsg"></p>
+    <button type="button" class="rv-submit" id="rvSubmitBtn" onclick="submitReview()">Submit review</button>
+  </div>
+</div>
+
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">We use basic cookies to remember your cart and preferences. No sale of your data.</div>
+  <div class="cookie-actions">
+    <button type="button" class="cookie-decline" onclick="acceptCookies(false)">Decline</button>
+    <button type="button" class="cookie-accept" onclick="acceptCookies(true)">Accept</button>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+const SB_URL='https://fqlctwvbbyrmvynzztwa.supabase.co';
+const SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZxbGN0d3ZiYnlybXZ5bnp6dHdhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3MzQ5Njk2MDAsImV4cCI6MjA1MDU0NTYwMH0.placeholder';
+async function sb(path,opts={}){
+  const headers={'apikey':SB_KEY,'Authorization':'Bearer '+SB_KEY,'Content-Type':'application/json',...(opts.headers||{})};
+  const r=await fetch(SB_URL+'/rest/v1/'+path,{...opts,headers});
+  if(!r.ok)throw new Error(await r.text());
+  if(r.status===204)return null;
+  return r.json();
+}
+const products=[{id:1,name:"Porcelain Dinner Set – 36 Pieces",collection:"Classic",category:"Dinner Sets",pieces:"36 pieces",price:12500,original:12500,image:"https://images.pexels.com/photos/18977896/pexels-photo-18977896.jpeg?auto=compress&cs=tinysrgb&w=600",stock:"In stock"},{id:2,name:"Glassware Set – 12 Tumblers",collection:"Modern",category:"Glassware",pieces:"12 pieces",price:3200,original:3200,image:"https://images.unsplash.com/photo-1514362545857-3bc16c4c7d1b?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:3,name:"Stainless Steel Tray Set",collection:"Stainless",category:"Tray Sets",pieces:"3 trays",price:4500,original:4500,image:"https://images.unsplash.com/photo-1595428774223-ef52624120d2?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:4,name:"Vacuum Flask – 1 Litre",collection:"Stainless",category:"Flasks",pieces:"1 piece",price:2800,original:2800,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:5,name:"Lunch Box Set – 3 Compartment",collection:"Modern",category:"Lunch Boxes",pieces:"3 boxes + bag",price:1850,original:1850,image:"https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:6,name:"Cutlery Set – 24 Pieces",collection:"Stainless",category:"Cutlery",pieces:"24 pieces",price:4200,original:4200,image:"https://images.unsplash.com/photo-1590794056226-79ef3a8e49c6?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:7,name:"Melamine Dinner Set – 24 Pieces",collection:"Melamine",category:"Dinner Sets",pieces:"24 pieces",price:5800,original:5800,image:"https://images.unsplash.com/photo-1551807306-4bcd16b92a41?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:8,name:"Floral Porcelain Tea Set",collection:"Floral",category:"Glassware",pieces:"Tea set",price:6500,original:6500,image:"https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=600&q=80",stock:"Limited stock"},{id:9,name:"Serving Tray with Handles",collection:"Classic",category:"Tray Sets",pieces:"1 large tray",price:2200,original:2200,image:"https://images.unsplash.com/photo-1610701596007-11502861dcfa?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:10,name:"Kids Lunch Box with Bottle",collection:"Modern",category:"Lunch Boxes",pieces:"Box + bottle",price:1650,original:1650,image:"https://images.unsplash.com/photo-1581235720704-06d3acfcb36f?auto=format&fit=crop&w=600&q=80",stock:"In stock"},{id:11,name:"Porcelain Dinner Set – 48 Pieces",collection:"Classic",category:"Dinner Sets",pieces:"48 pieces",price:18900,original:18900,image:"https://images.pexels.com/photos/18977896/pexels-photo-18977896.jpeg?auto=compress&cs=tinysrgb&w=600",stock:"In stock"},{id:12,name:"Stainless Steel Flask – 750ml",collection:"Stainless",category:"Flasks",pieces:"750ml",price:2100,original:2100,image:"https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=600&q=80",stock:"In stock"}];
+let filteredProducts=[...products];
+let cart=JSON.parse(localStorage.getItem('tableroCart')||'[]');
+let currentReviewProduct=null,rvStars=0;
+function formatPrice(n){return 'Rs. '+Number(n).toLocaleString('en-PK')}
+function showToast(t){const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function cardRatingHTML(id){return '<span data-rating="'+id+'">★★★★☆</span>'}
+function renderProducts(){
+const grid=document.getElementById('productGrid');
+document.getElementById('productCount').textContent=filteredProducts.length;
+if(!filteredProducts.length){grid.innerHTML='<p style="grid-column:1/-1;text-align:center;padding:40px;color:#78716c">No products match.</p>';return}
+grid.innerHTML=filteredProducts.map(p=>`<article class="product-card"><div class="product-image" onclick="openProduct(${p.id})"><img src="${p.image}" alt="${p.name}" loading="lazy" onerror="this.src='https://placehold.co/400x400/f3f0eb/9a6b3f?text=Tablero'">${p.badge?`<span class="badge">${p.badge}</span>`:''}</div><div class="product-info"><div class="product-collection">${p.collection}</div><h3 class="product-name" onclick="openProduct(${p.id})">${p.name}</h3><div class="card-rating" data-pid="${p.id}">${cardRatingHTML(p.id)}</div><div class="product-meta">${p.pieces}</div><div class="product-price"><span class="price-current">${formatPrice(p.price)}</span>${(p.original&&p.original>p.price)?`<span class="price-original">${formatPrice(p.original)}</span>`:''}</div><div class="stock">${p.stock}</div><button class="view-reviews" onclick="openReviews(${p.id})">Reviews</button><button class="add-to-cart" onclick="addToCart(${p.id},this)">Add to Cart</button></div></article>`).join('')
+}
+function filterProducts(){
+const search=(document.getElementById('searchInput').value||'').toLowerCase();
+const minP=parseInt(document.getElementById('minPrice').value)||0,maxP=parseInt(document.getElementById('maxPrice').value)||999999;
+const cats=Array.from(document.querySelectorAll('#catFilters input:checked')).map(c=>c.value);
+filteredProducts=products.filter(p=>cats.includes(p.category)&&p.price>=minP&&p.price<=maxP&&(!search||p.name.toLowerCase().includes(search)||p.collection.toLowerCase().includes(search)));
+sortProducts(true)
+}
+function sortProducts(skipFilter){
+if(!skipFilter)filterProducts();
+const s=document.getElementById('sortSelect').value;
+if(s==='price-low')filteredProducts.sort((a,b)=>a.price-b.price);
+else if(s==='price-high')filteredProducts.sort((a,b)=>b.price-a.price);
+else if(s==='name')filteredProducts.sort((a,b)=>a.name.localeCompare(b.name));
+renderProducts()
+}
+function resetFilters(){document.querySelectorAll('.filter-group input[type=checkbox]').forEach(c=>c.checked=true);document.getElementById('minPrice').value=0;document.getElementById('maxPrice').value=80000;document.getElementById('searchInput').value='';document.getElementById('sortSelect').value='recommended';filteredProducts=[...products];renderProducts()}
+function addToCart(id,btn){const p=products.find(x=>x.id===id);if(!p)return;const existing=cart.find(i=>i.id===id);if(existing)existing.qty++;else cart.push({id:p.id,name:p.name,price:p.price,image:p.image,qty:1});localStorage.setItem('tableroCart',JSON.stringify(cart));updateCartUI();showToast('Added to cart');if(btn){const t=btn.textContent;btn.textContent='Added';setTimeout(()=>btn.textContent=t,900)}}
+function updateCartUI(){const count=cart.reduce((s,i)=>s+i.qty,0);document.getElementById('cartCount').textContent=count;const body=document.getElementById('cartBody');if(!cart.length){body.innerHTML='<p style="color:var(--muted)">Your cart is empty</p>';document.getElementById('cartTotal').textContent='Rs. 0';return}body.innerHTML=cart.map(i=>`<div class="cart-item"><img src="${i.image}" alt=""/><div class="cart-item-info"><p class="cart-item-name">${i.name}</p><p class="cart-item-price">${formatPrice(i.price)}</p><p class="cart-item-qty">Qty: ${i.qty}</p><button type="button" class="cart-remove" onclick="removeFromCart(${i.id})">Remove</button></div></div>`).join('');document.getElementById('cartTotal').textContent=formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0))}
+function removeFromCart(id){cart=cart.filter(i=>i.id!==id);localStorage.setItem('tableroCart',JSON.stringify(cart));updateCartUI()}
+function toggleCart(){document.getElementById('cartDrawer').classList.toggle('open');document.getElementById('cartOverlay').classList.toggle('open')}
+function openProduct(id){const p=products.find(x=>x.id===id);if(!p)return;const desc={'Dinner Sets':'Premium dinner set for everyday meals and guests.','Glassware':'Clear, everyday glassware for the table.','Tray Sets':'Serving trays for home and guests.','Flasks':'Insulated flasks that keep drinks hot or cold.','Lunch Boxes':'Practical lunch boxes for school and work.','Cutlery':'Solid cutlery for daily use.'};document.getElementById('pdImg').src=p.image;document.getElementById('pdCollection').textContent=p.collection+' Collection';document.getElementById('pdName').textContent=p.name;document.getElementById('pdRating').innerHTML=cardRatingHTML(p.id);document.getElementById('pdMeta').textContent=p.pieces;document.getElementById('pdPrice').textContent=formatPrice(p.price);var origEl=document.getElementById('pdOriginal');if(p.original&&p.original>p.price){origEl.textContent=formatPrice(p.original);origEl.style.display=''}else{origEl.textContent='';origEl.style.display='none'}document.getElementById('pdStock').textContent=p.stock;document.getElementById('pdDesc').textContent=desc[p.category]||'Quality crockery from Tablero, Tando Allahyar.';document.getElementById('pdAddBtn').onclick=function(){addToCart(p.id,this)};document.getElementById('pdReviewsBtn').onclick=function(){closeProduct();openReviews(p.id)};document.getElementById('pdModal').classList.add('open');document.body.style.overflow='hidden'}
+function closeProduct(){document.getElementById('pdModal').classList.remove('open');document.body.style.overflow=''}
+function openReviews(id){const p=products.find(x=>x.id===id);if(!p)return;currentReviewProduct=p;rvStars=0;document.getElementById('rvTitle').textContent=p.name;document.getElementById('rvSub').textContent='Customer reviews';document.getElementById('rvName').value='';document.getElementById('rvTitleIn').value='';document.getElementById('rvComment').value='';document.getElementById('rvMsg').textContent='';document.getElementById('rvPick').innerHTML=[1,2,3,4,5].map(n=>'<button type="button" onclick="rvPickStar('+n+')">★</button>').join('');document.getElementById('rvModal').classList.add('open');loadReviewsList(id)}
+function closeReviews(){document.getElementById('rvModal').classList.remove('open');currentReviewProduct=null}
+function rvPickStar(n){rvStars=n;document.querySelectorAll('#rvPick button').forEach((b,i)=>b.classList.toggle('on',i<n))}
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function starStr(n){return '★'.repeat(n)+'☆'.repeat(5-n)}
+async function loadReviewsList(pid){const list=document.getElementById('rvList');list.innerHTML='<p style="color:var(--muted);font-size:14px">Loading…</p>';try{const rows=await sb('reviews?select=name,rating,title,comment,created_at&product_id=eq.'+pid+'&approved=eq.true&order=created_at.desc&limit=50');if(!rows||!rows.length){list.innerHTML='<p style="color:var(--muted);font-size:14px">No reviews yet. Be the first!</p>';return}list.innerHTML=rows.map(r=>'<div class="rv-item"><div class="stars">'+starStr(r.rating)+'</div><h4>'+esc(r.title)+'</h4><p>'+esc(r.comment)+'</p><div class="rv-meta">'+esc(r.name)+' · '+new Date(r.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric'})+'</div></div>').join('')}catch(e){list.innerHTML='<p style="color:var(--sale)">Could not load reviews.</p>'}}
+async function submitReview(){if(!currentReviewProduct)return;const msg=document.getElementById('rvMsg');const name=document.getElementById('rvName').value.trim();const title=document.getElementById('rvTitleIn').value.trim();const comment=document.getElementById('rvComment').value.trim();const setMsg=(t,c)=>{msg.textContent=t;msg.className='rv-msg '+c};if(!rvStars)return setMsg('Choose a star rating.','err');if(name.length<2)return setMsg('Enter your name.','err');if(title.length<3)return setMsg('Add a title.','err');if(comment.length<10)return setMsg('Write at least 10 characters.','err');const key='tableroReviewed'+currentReviewProduct.id;if(Date.now()-parseInt(localStorage.getItem(key)||'0',10)<86400000)return setMsg('You already reviewed this product.','err');const btn=document.getElementById('rvSubmitBtn');btn.disabled=true;setMsg('Submitting…','');try{await sb('reviews',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({product_id:currentReviewProduct.id,name,rating:rvStars,title,comment})});localStorage.setItem(key,String(Date.now()));setMsg('Thank you! Review posted.','ok');showToast('Review submitted');await loadReviewsList(currentReviewProduct.id);document.getElementById('rvName').value='';document.getElementById('rvTitleIn').value='';document.getElementById('rvComment').value='';rvStars=0;document.querySelectorAll('#rvPick button').forEach(b=>b.classList.remove('on'))}catch(e){setMsg('Could not submit. Try again.','err')}btn.disabled=false}
+function openCheckout(){if(!cart.length)return showToast('Cart is empty');document.getElementById('coForm').style.display='block';document.getElementById('coDone').style.display='none';document.getElementById('coMsg').textContent='';document.getElementById('coTotal').textContent=formatPrice(cart.reduce((s,i)=>s+i.price*i.qty,0));document.getElementById('coModal').classList.add('open')}
+function closeCheckout(){document.getElementById('coModal').classList.remove('open')}
+function genOrderId(){return 'TB'+Date.now().toString(36).toUpperCase()+Math.random().toString(36).slice(2,5).toUpperCase()}
+function openOrderWhatsApp(){const o=window._lastOrder;if(!o)return;const lines=['🛒 *New Tablero Order*','Order ID: *'+o.orderId+'*','','👤 '+o.name,'📱 '+o.phone,o.email?('📧 '+o.email):'','📍 '+o.address+(o.city?', '+o.city:''),'💳 '+o.payment,'','*Items:*'].concat(o.products.map(p=>'• '+p.name+' × '+p.qty+' — Rs. '+Number(p.price).toLocaleString('en-PK'))).concat(['','*Total: Rs. '+Number(o.total).toLocaleString('en-PK')+'*',o.notes?('Note: '+o.notes):'']).filter(Boolean);window.open('https://wa.me/923327956037?text='+encodeURIComponent(lines.join('\n')),'_blank')}
+async function placeOrder(){const name=document.getElementById('coName').value.trim();const phone=document.getElementById('coPhone').value.trim();const email=document.getElementById('coEmail').value.trim();const city=document.getElementById('coCity').value.trim();const address=document.getElementById('coAddress').value.trim();const payment=document.getElementById('coPay').value;const notes=document.getElementById('coNotes').value.trim();const msg=document.getElementById('coMsg');const setMsg=(t,c)=>{msg.textContent=t;msg.className='co-msg '+c};if(name.length<2)return setMsg('Enter your full name.','err');if(phone.length<10)return setMsg('Enter a valid phone number.','err');if(city.length<2)return setMsg('Enter your city.','err');if(address.length<5)return setMsg('Enter your full address.','err');if(!cart.length)return setMsg('Cart is empty.','err');const orderId=genOrderId();const total=cart.reduce((s,i)=>s+i.price*i.qty,0);const productsPayload=cart.map(i=>({id:i.id,name:i.name,qty:i.qty,price:i.price}));const btn=document.getElementById('coPlaceBtn');btn.disabled=true;setMsg('Placing order…','');try{await sb('orders',{method:'POST',headers:{Prefer:'return=minimal'},body:JSON.stringify({order_id:orderId,customer_name:name,phone,email:email||null,address,city,products:productsPayload,total_amount:total,payment_method:payment,status:'Pending',notes:notes||null})});cart=[];localStorage.setItem('tableroCart','[]');updateCartUI();document.getElementById('coForm').style.display='none';document.getElementById('coDone').style.display='block';document.getElementById('coOrderId').textContent=orderId;showToast('Order placed: '+orderId);window._lastOrder={orderId,name,phone,email,city,address,payment,notes,total,products:productsPayload};setTimeout(openOrderWhatsApp,400)}catch(e){console.error(e);setMsg('Could not place order. Try again or WhatsApp us.','err')}btn.disabled=false}
+function showCookieBanner(){if(localStorage.getItem('tableroCookies'))return;document.getElementById('cookieBanner').classList.add('open')}
+function acceptCookies(ok){localStorage.setItem('tableroCookies',ok?'1':'0');document.getElementById('cookieBanner').classList.remove('open')}
+function loadRatingStats(){}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeReviews();closeProduct();closeCheckout()}});
+renderProducts();updateCartUI();loadRatingStats();showCookieBanner();
+</script></body></html>

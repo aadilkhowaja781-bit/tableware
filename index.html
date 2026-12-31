@@ -13,13 +13,13 @@
 (async function(){
   try {
     var parts = [];
-    for (var i = 0; i < 3; i++) {
-      parts.push((await (await fetch("h"+i+".b64?v=human2")).text()).trim());
+    for (var i = 0; i < 12; i++) {
+      parts.push((await (await fetch('y'+i+'.b64?v=h12')).text()).trim());
     }
-    var bin = atob(parts.join(""));
+    var bin = atob(parts.join(''));
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var html = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).text();
+    var html = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
     document.open(); document.write(html); document.close();
   } catch (e) {
     document.body.innerHTML = '<p style="font-family:system-ui;text-align:center;padding:40px">Could not open shop.<br><small>'+e+'</small></p>';

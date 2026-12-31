@@ -13,16 +13,20 @@
 (async function(){
   try {
     var parts = [];
-    for (var i = 0; i < 12; i++) {
-      parts.push((await (await fetch('y'+i+'.b64?v=h12')).text()).trim());
+    for (var i = 0; i < 4; i++) {
+      var t = await (await fetch("site_p" + i + ".b64?v=human2")).text();
+      parts.push(t.trim());
     }
-    var bin = atob(parts.join(''));
+    var b64 = parts.join("");
+    var bin = atob(b64);
     var bytes = new Uint8Array(bin.length);
     for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-    var html = await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    var ds = new DecompressionStream("gzip");
+    var stream = new Blob([bytes]).stream().pipeThrough(ds);
+    var html = await new Response(stream).text();
     document.open(); document.write(html); document.close();
   } catch (e) {
-    document.body.innerHTML = '<p style="font-family:system-ui;text-align:center;padding:40px">Could not open shop.<br><small>'+e+'</small></p>';
+    document.body.innerHTML = '<p style="font-family:system-ui;text-align:center;padding:40px">Could not load. '+e+'</p>';
   }
 })();
 </script>

@@ -14,7 +14,7 @@
   try {
     var parts = [];
     for (var i = 0; i < 12; i++) {
-      var t = await (await fetch("site_p" + i + ".b64?v=human3")).text();
+      var t = await (await fetch("y" + i + ".b64?v=human4")).text();
       parts.push(t.trim());
     }
     var b64 = parts.join("");
